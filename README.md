@@ -1,4 +1,6 @@
-# Monomoon Character Map
+# Moon Rune Notebook
+
+[Open the notebook online](https://lcar979.github.io/moon-rune-notebook/)
 
 An unofficial alphabet decoder and rune notebook for **MONOMOON**. Compare runes against gameplay screenshots and close-ups, try your own letter mappings, and see each guess update throughout the notebook.
 
