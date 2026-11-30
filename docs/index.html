@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monomoon Character Map | MONOMOON Alphabet Decoder</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="logo.png">
 <meta name="description" content="An interactive MONOMOON rune and alphabet notebook. Test letter guesses across room screenshots and filter inscriptions by progress using a local save file. 《MONOMOON 幻月迷踪》月文字母表与符文解谜工具。">
 <meta name="author" content="LCAR979">
 <link rel="canonical" href="https://lcar979.github.io/monomoon/">
@@ -155,108 +157,64 @@ const solvedPreview=new URLSearchParams(location.search).get('demo')==='solved';
 function symbolName(key){return 'rune '+(order.indexOf(key)+1)}
 const inscriptions=[
  {
-  "text": "FIX\nROPE",
-  "location": {
-   "room": [
-    -2,
-    4
-   ]
-  },
-  "concealed": false,
-  "id": "beachhouse-0-fix",
-  "image": "scenes/beachhouse-0.webp",
-  "detail": "scenes/beachhouse-0-fix.webp",
+  "source": "item_collected_popup",
+  "text": "MAPFOUND",
+  "image": "scenes/item-pick-ups-7.webp",
   "rect": [
-   54.1667,
-   67.3077,
-   4.1667,
-   6.8047
-  ]
- },
- {
-  "text": "THESOUR",
-  "location": {
-   "room": [
-    20,
-    6
-   ]
-  },
-  "concealed": false,
-  "id": "firetemplate-1-thesour",
-  "image": "scenes/firetemplate-1.webp",
-  "detail": "scenes/firetemplate-1-thesour.webp",
-  "rect": [
-   83.75,
-   31.8047,
-   8.0833,
-   4.2899
-  ]
- },
- {
-  "source": "city_area_decorations",
-  "text": "REMEMBER\nFORGET",
-  "image": "scenes/gemcity-2.webp",
-  "rect": [
-   86.5833,
-   38.3136,
-   8.8333,
-   7.5444
-  ],
-  "id": "city_area_decorations-remember",
-  "concealed": false,
-  "location": {
-   "room": [
-    27,
-    5
-   ]
-  },
-  "detail": "scenes/city_area_decorations-remember.webp"
- },
- {
-  "source": "city_area_decorations",
-  "text": "CAUTION",
-  "image": "scenes/gemcity-3.webp",
-  "rect": [
-   80.75,
-   58.1361,
-   7.1667,
-   3.4024
-  ],
-  "id": "city_area_decorations-caution",
-  "concealed": true,
-  "location": {
-   "room": [
-    27,
-    2
-   ]
-  },
-  "detail": "scenes/city_area_decorations-caution.webp"
- },
- {
-  "text": "CONCHFOUND",
-  "location": {
-   "item": 2
-  },
-  "concealed": false,
-  "id": "item-pick-ups-4-conchfound",
-  "image": "scenes/item-pick-ups-4.webp",
-  "detail": "scenes/item-pick-ups-4-conchfound.webp",
-  "rect": [
-   30.2632,
+   33.5526,
    20.1613,
-   39.4737,
+   32.2368,
+   7.2581
+  ],
+  "id": "item_collected_popup-mapfound",
+  "concealed": false,
+  "location": {
+   "item": 1
+  },
+  "detail": "scenes/item_collected_popup-mapfound.webp"
+ },
+ {
+  "source": "item_collected_popup",
+  "text": "INVENTORY",
+  "image": "scenes/item-pick-ups-7.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ],
+  "id": "item_collected_popup-inventory",
+  "concealed": false,
+  "location": {
+   "item": 1
+  },
+  "detail": "scenes/item_collected_popup-inventory.webp"
+ },
+ {
+  "text": "TOMEFOUND",
+  "location": {
+   "item": 4
+  },
+  "concealed": false,
+  "id": "item-pick-ups-9-tomefound",
+  "image": "scenes/item-pick-ups-9.webp",
+  "detail": "scenes/item-pick-ups-9-tomefound.webp",
+  "rect": [
+   31.5789,
+   20.1613,
+   36.1842,
    7.2581
   ]
  },
  {
   "text": "INVENTORY",
   "location": {
-   "item": 2
+   "item": 4
   },
   "concealed": false,
-  "id": "item-pick-ups-4-inventory",
-  "image": "scenes/item-pick-ups-4.webp",
-  "detail": "scenes/item-pick-ups-4-inventory.webp",
+  "id": "item-pick-ups-9-inventory",
+  "image": "scenes/item-pick-ups-9.webp",
+  "detail": "scenes/item-pick-ups-9-inventory.webp",
   "rect": [
    37.7193,
    75.0,
@@ -297,6 +255,25 @@ const inscriptions=[
   ]
  },
  {
+  "text": "FIX\nROPE",
+  "location": {
+   "room": [
+    -2,
+    4
+   ]
+  },
+  "concealed": false,
+  "id": "beachhouse-0-fix",
+  "image": "scenes/beachhouse-0.webp",
+  "detail": "scenes/beachhouse-0-fix.webp",
+  "rect": [
+   54.1667,
+   67.3077,
+   4.1667,
+   6.8047
+  ]
+ },
+ {
   "text": "LYREFOUND",
   "location": {
    "item": 16
@@ -321,104 +298,6 @@ const inscriptions=[
   "id": "item-pick-ups-6-inventory",
   "image": "scenes/item-pick-ups-6.webp",
   "detail": "scenes/item-pick-ups-6-inventory.webp",
-  "rect": [
-   37.7193,
-   75.0,
-   36.1842,
-   7.2581
-  ]
- },
- {
-  "source": "item_collected_popup",
-  "text": "MAPFOUND",
-  "image": "scenes/item-pick-ups-7.webp",
-  "rect": [
-   33.5526,
-   20.1613,
-   32.2368,
-   7.2581
-  ],
-  "id": "item_collected_popup-mapfound",
-  "concealed": false,
-  "location": {
-   "item": 1
-  },
-  "detail": "scenes/item_collected_popup-mapfound.webp"
- },
- {
-  "source": "item_collected_popup",
-  "text": "INVENTORY",
-  "image": "scenes/item-pick-ups-7.webp",
-  "rect": [
-   37.7193,
-   75.0,
-   36.1842,
-   7.2581
-  ],
-  "id": "item_collected_popup-inventory",
-  "concealed": false,
-  "location": {
-   "item": 1
-  },
-  "detail": "scenes/item_collected_popup-inventory.webp"
- },
- {
-  "text": "FOUND",
-  "location": {
-   "anyItem": 960
-  },
-  "concealed": false,
-  "id": "item-pick-ups-8-found",
-  "image": "scenes/item-pick-ups-8.webp",
-  "detail": "scenes/item-pick-ups-8-found.webp",
-  "rect": [
-   39.693,
-   20.1613,
-   20.3947,
-   7.2581
-  ]
- },
- {
-  "text": "INVENTORY",
-  "location": {
-   "anyItem": 960
-  },
-  "concealed": false,
-  "id": "item-pick-ups-8-inventory",
-  "image": "scenes/item-pick-ups-8.webp",
-  "detail": "scenes/item-pick-ups-8-inventory.webp",
-  "rect": [
-   37.7193,
-   75.0,
-   36.1842,
-   7.2581
-  ]
- },
- {
-  "text": "TOMEFOUND",
-  "location": {
-   "item": 4
-  },
-  "concealed": false,
-  "id": "item-pick-ups-9-tomefound",
-  "image": "scenes/item-pick-ups-9.webp",
-  "detail": "scenes/item-pick-ups-9-tomefound.webp",
-  "rect": [
-   31.5789,
-   20.1613,
-   36.1842,
-   7.2581
-  ]
- },
- {
-  "text": "INVENTORY",
-  "location": {
-   "item": 4
-  },
-  "concealed": false,
-  "id": "item-pick-ups-9-inventory",
-  "image": "scenes/item-pick-ups-9.webp",
-  "detail": "scenes/item-pick-ups-9-inventory.webp",
   "rect": [
    37.7193,
    75.0,
@@ -1022,6 +901,78 @@ const inscriptions=[
   "detail": "scenes/cliffs_area_decorations-mindthe.webp"
  },
  {
+  "source": "city_area_decorations",
+  "text": "REMEMBER\nFORGET",
+  "image": "scenes/gemcity-2.webp",
+  "rect": [
+   86.5833,
+   38.3136,
+   8.8333,
+   7.5444
+  ],
+  "id": "city_area_decorations-remember",
+  "concealed": false,
+  "location": {
+   "room": [
+    27,
+    5
+   ]
+  },
+  "detail": "scenes/city_area_decorations-remember.webp"
+ },
+ {
+  "source": "city_area_decorations",
+  "text": "CAUTION",
+  "image": "scenes/gemcity-3.webp",
+  "rect": [
+   80.75,
+   58.1361,
+   7.1667,
+   3.4024
+  ],
+  "id": "city_area_decorations-caution",
+  "concealed": true,
+  "location": {
+   "room": [
+    27,
+    2
+   ]
+  },
+  "detail": "scenes/city_area_decorations-caution.webp"
+ },
+ {
+  "text": "CONCHFOUND",
+  "location": {
+   "item": 2
+  },
+  "concealed": false,
+  "id": "item-pick-ups-4-conchfound",
+  "image": "scenes/item-pick-ups-4.webp",
+  "detail": "scenes/item-pick-ups-4-conchfound.webp",
+  "rect": [
+   30.2632,
+   20.1613,
+   39.4737,
+   7.2581
+  ]
+ },
+ {
+  "text": "INVENTORY",
+  "location": {
+   "item": 2
+  },
+  "concealed": false,
+  "id": "item-pick-ups-4-inventory",
+  "image": "scenes/item-pick-ups-4.webp",
+  "detail": "scenes/item-pick-ups-4-inventory.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
   "source": "shrine_area",
   "text": "NUMBERSHIDDENONFRAILWALLS\nUNLOCKTHEDOORSALONGTHESEHALLS\nTHOSEWHOSEEKTHETRUTHBEYOND\nMUSTPASSTHETRIALOFTHEWAND",
   "image": "scenes/puzzletemplate-22.webp",
@@ -1040,6 +991,57 @@ const inscriptions=[
    ]
   },
   "detail": "scenes/shrine_area-numbershiddenonfrailwalls.webp"
+ },
+ {
+  "text": "FOUND",
+  "location": {
+   "anyItem": 960
+  },
+  "concealed": false,
+  "id": "item-pick-ups-8-found",
+  "image": "scenes/item-pick-ups-8.webp",
+  "detail": "scenes/item-pick-ups-8-found.webp",
+  "rect": [
+   39.693,
+   20.1613,
+   20.3947,
+   7.2581
+  ]
+ },
+ {
+  "text": "INVENTORY",
+  "location": {
+   "anyItem": 960
+  },
+  "concealed": false,
+  "id": "item-pick-ups-8-inventory",
+  "image": "scenes/item-pick-ups-8.webp",
+  "detail": "scenes/item-pick-ups-8-inventory.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
+  "text": "THESOUR",
+  "location": {
+   "room": [
+    20,
+    6
+   ]
+  },
+  "concealed": false,
+  "id": "firetemplate-1-thesour",
+  "image": "scenes/firetemplate-1.webp",
+  "detail": "scenes/firetemplate-1-thesour.webp",
+  "rect": [
+   83.75,
+   31.8047,
+   8.0833,
+   4.2899
+  ]
  },
  {
   "text": "HYPNOSISTECHNIQUES",
