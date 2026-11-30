@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,6 +16,9 @@
 @font-face{font-family:MoonScript;src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMiJPJ0oAAAEoAAAAYGNtYXAAiQErAAACAAAAAERnbHlmWNEJPwAAAoQAAA1eaGVhZCw5+/gAAACsAAAANmhoZWEAKAA0AAAA5AAAACRobXR4AeYAAwAAAYgAAAB4bG9jYTI7Lv4AAAJEAAAAPm1heHAAKQA0AAABCAAAACBuYW1lcw1luwAAD+QAAAPGcG9zdAADAB4AABOsAAAAIAABAAAAAQAABszkl18PPPUACwAYAAAAAOaGUngAAAAA5oZsVgAAAAAADwAVAAAACAACAAAAAAAAAAEAAAAVAAAAAwASAAAAAwAPAAEAAAAAAAAAAAAAAAAAAAAeAAEAAAAeADIACgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAgAQAZAABQAEAA4ADgAA//kADgAOAAAADgADAAcAAAAABgAAAAAAAAAAAAABAAAAAAAAAAAAAAAAICAgIABAACAAoAAVAAAAAwAVAAAAAAABAAAAAAAAABUAAAAgAAEABgAAAAAAAAAGAAAAEgAAABIAAAASAAMAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAAGAAAAAAACAAAAAwAAABQAAwABAAAAFAAEADAAAAAIAAgAAgAAACAAWgCg//8AAAAgAEEAoP///+L/wv99AAEAAAAAAAAAAAAAAAAAAAAAAE4AmgDoASABXgGbAdcCIgJeAqwC5gNAA4EDvQPeBBAETwSEBMwFFAVABXMFuQYUBmoGrwavAAAABgAAAAAADwAVAA0AEQAVABkAJwArAAARIRkBIREhGQEhGQMBIREhASERKQIRKQIZBCEZASERIREBIREhAAMAA//9//0AAwAD//0AAwAD//0AAwAD//0AAwAD//3//QAD//oAA//9AAYAAwADAAMAAwAD//3//f/9//3/+gAD//oAAwADAAMAAwADAAMAA//9//3//f/9AAYAAwAACgAAAAAADwAVAAMABwALAA8AEwAXABsAHwAjACcAAAEhESEBIREpAhEpAhEpAhEpAhEhASERKQIRKQIRKQIRIQADAAP//QADAAP//QADAAP//f/9AAP//QADAAP//QADAAP//f/3AAP//f/9AAP//QADAAP//QADAAP//QADAAP/+gADAAMAAwADAAP/+gADAAMAAwADAAAHAAMAAAAPABUAAwALABMAFwAbACEAKQAAKQERKQIZAiEZAQEhGQIhGQEBIREhESERIQEhGQEhEQEpAhEpAgADAAP//QADAAP//QAGAAP//f/9AAP//QAD//3/+gAD//0AAwADAAMAA//9//3//QADAAMAAwAD//3//f/9AAMAAwAD//3//QAGAAP/8QADAAkAAwAD//0AAwADAAADAAAAAAAPABUABQAZAB8AAAERIRkBIQEhGQQhESERIRkEIREhGQEhGQEhAA///QAD//QAAwADAAP//f/9//3//QADAAkAA//9//0ACf/9//3//f/9//0AAwADAAMAAwADAAMAA//9//oAA//9//0ABQAAAAAADwAVAAMACQATABcAIQAAMSERIQEpAREpAQEZAiEZAyERIREhAREhGQMhGQEAA//9AAkAAwAD//3//f/9//0AAwAD//0ACf/9AAMAAwAPAAP/8QADAAMAA//9//3//f/9AAwAA//3AAP//f/9//3//QADAAMAAAcAAAAAAA8AFQADAAcADwATABcAGwAfAAAxIREpAhEpAhkCIRkBASERIQEhESEBIREpAhEhAAP//QADAAP//QADAAP//QADAAP//QADAAP//f/3AAP//f/9AAP//QADAAMAAwADAAP//f/9//oAA//6AAMADAADAAMABAAAAAAADwAVAA0AEwAZACEAAAEZAiEZBSEZAikBESkBAREhGQEhESERKQIRIQAD//0AAwADAAP//f/9AAn//QADAAP//f/9//0AAwAMAAMAAwAD//3//f/9//3//f/9AAMAA//3AAMAAwAD//3//QAMAAP//QAACAAAAAAADwAVAAMACQAPABMAFwAdACEAJwAAKQERKQIZASERASEZASERASERKQIRKQIZASERASERKQIZASERAAYAA//9//0AA//9AAYAA//9//0AA//9//0AA//9//0AA//9AAkAA//9AAMAA//9AAMAAwAD//3//QADAAP//QADAAMAAwADAAP//f/6AAMAAwAD//0ABAAAAAAADwAVAA0AFQAbACMAACkBGQUhGQQpAREpAhEhASERKQEZAiEZAiERAAwAA//9//oAA//9//3//QADAAYAA//9//3//QADAAMAAwADAAMAAwAD//3//f/9//3//QAD//0ADwAD//3//QAD//3//f/9AAMABwAAAAAADwAVAAUAEwAZAB0AIQAlACkAAAERIRkBIQEZBCEZBSEBIREpAREBIREhASERIQEhESkCESEADP/9AAP/9//9AAMAAwAD//3//QAGAAP//QADAAP//f/9AAP//f/9AAP//QAGAAP//f/9AAMAAwADAAMAAwAD//3//f/9//3//f/9//0AA//9ABIAA//6AAP/+gADAAMAAgAAAAAADwAVAB0AIQAAAREhGQEpAhkDIREpAhEhGQIpARkBIRkCASERIQAP//3//f/9//3//QADAAMAA//9AAMAAwAD//oAA//9ABIAA//9//3//f/9//3//f/9AAMAAwADAAP//f/9AAMAAwAD//QAAwAJAAAAAAAPABUAAwAHAAsADwAfACMAJwArAC8AADEhESkCESEBIREhASERIQEhESkBESkBESERKQERKQEBIREpAhEhASERKQIRIQAD//0AAwAD//0ABgAD//0AAwAD//3/+gADAAMAA//9//3//f/9//0AAwAD//0AA//9//0AA//9AAkAA//9AAMAA//9AAMAA//9AAP/+gADAAMAAwADAAP//f/9AAYAAwAD//oAAwADAAACAAAAAAAPABUAHwArAAAxIREpAhEhGQQhGQQhGQQhGQUBIRkEIRkDAAMAAwADAAP//f/9//3//QAMAAP//QADAAMAAwADAAMAAwAD//3//f/9//3//QADAAMAAwADAAP//f/9//3//f/9//0AAwADAAMAAwADAAP//f/9//3//QAABAAAAAAADwAVABUAGQAdACEAACkCESEZAyERIREhGQEhESEZAikBESERIREhASERIQAGAAMAA//9AAP//f/9//0AAwAGAAP//QAD//3/9AAD//0AAwADAAMAAwADAAMAA//9//3//f/9//3//QADAAwAA//0AAMAAwAAAAYADwAMAAUACwAPAAABKQERKQMRKQERKQERIQADAAMAA//9//0ACQAD//3//f/3AAP//QAGAAMAA//9AAMAAwAAAAAADwAVAAMAFwAbAAApAREpAhEpAxEpARkCIRkCKQERASERIQADAAP//f/9AAMAAwADAAMAA//9//3//f/9//0AAwAD//0AAwADAAMAAwADAAP//f/9//3//QAMAAMAAAUAAAAAAA8AFQAHAAsAFwAbACUAACkBESkCESEBIREhGQQhGQQpAhEpAhkDIRkCAAwAA//9//3//QAD//oAA//9//0AAwADAAP//QADAAP//QAD//0AAwADAAMAAwADAAMAA//9//3//f/9//0AAwADAAMAAwAD//3//f/9AAQAAAAAAA8AFQADABUAGQAdAAApAREpAhkFKQIRKQEZAwEhESEBIREhAAkAA//9AAMAA//9//3//QADAAP/9wAD//3//QAD//0AAwADAAMAAwADAAMAA//9//3//f/9//0ACQAD//oAAwAFAAAAAAAPABUABQAJABkAHwAlAAARKQERKQEBIREhAREhESkBESkBGQEhGQEhEQEhESkBEQEhGQEhEQADAAP//f/9AAYAA//9AAb//f/9//0AAwADAAMAA//3AAP//f/9//0AA//9ABIAA//6AAP/+gAD//3//f/9//0AAwADAAP/9AAD//0AAwADAAP//QADAAAAAAAPABUAIQAlACkAAAEhESkBESkEESkBESkBESkBGQEhESkCESEZASkBGQEhESEBIREhAAMAA//9//0AAwADAAMAAwAD//3//QADAAP//f/9AAP//f/9//0AA//9//0AA//9AAwAA//9AAb//f/9AAMAAwADAAMAAwAD//3//f/9//0ADAAD//0AAwADAAAAAAAPABUABQARABcAABEpAREpAQERIRkEIRkDKQERKQEAAwAD//3//QAJ//0AAwADAAP//f/9ABIAA//6AAP//f/9//3//f/9AAMAAwAD//QAAwAABAAAAAAADwASAAsAEQAXAB0AADEpBBEpBBEpAREpAxkBIREBKQERKQEAAwADAAMAAwAD//3//f/9//3//QADAAP//f/9AAYAA//9AAMAAwAD//3//QADAAMAAwADAAP//QADAAMABQAAAAAADwAVAAMAGwAfACMAJwAAESERIQERIRkEIRkBIRkBIRkEIRkBIREhESERIREhASERIQAD//0ABv/9AAMAAwAD//3//QAD//0AA//9AAYAA//9ABIAA//6AAP//f/9//3//f/9AAMAA//9//0AAwADAAMAAwAD//3//f/0AAMADwAD/+sAAwAIAAAAAAAPABUABQALAA8AEwAdACEAKQAxAAAxIRkBIREBKQERKQEBIREhASERIQEhGQMhGQIBIREpAhkCIRkBASEZAiEZAQAD//0AAwADAAP//f/9AAYAA//9AAMAA//9//QAA//9AAkAA//9//0AA//9AAYAA//9AAMAA//9AAMAA//6AAP/+gADAAYAAwADAAMAA//9//3//f/9AAMAAwADAAP//f/9//0AAwADAAP//f/9AAcAAAAAAA8AFQADAA0AEQAbACMAKQAvAAAxIREpAhEhESERKQIBIREhASEZAyEZAgEpAhEpAgERIRkBIQEpAREpAQAD//0AAwADAAMAA//9//3//QAJAAP//f/0AAP//QADAAMAAwAD//3//f/9AAz//QAD//cAAwAD//3//QAD//0AAwAD//oAAwADAAMAAwADAAP//f/9//0ACQAD//oAA//9//3//QADAAAEAAAAAAAPABUAFwAdACEAKQAAKQEZBiEZAikDESkCESERASkBESkDESEBKQIRKQIADAAD//3//f/9//3//QADAAMAAwAD//QAAwAD//3//QAGAAP//f/6AAMAAwAD//3//f/9AAMAAwADAAMAAwADAAP//f/9//3//f/9//3//QADAAMACQADAAAAAAAAIAGGAAEAAAAAAAAAFgAAAAEAAAAAAAEACgAWAAEAAAAAAAIABwAgAAEAAAAAAAMACgAnAAEAAAAAAAQAEgAxAAEAAAAAAAUACwBDAAEAAAAAAAYACgBOAAEAAAAAAAcAAABYAAEAAAAAAAgAFwBYAAEAAAAAAAkABwBvAAEAAAAAAAoAJwB2AAEAAAAAAAsAAACdAAEAAAAAAAwAAACdAAEAAAAAAA0AAACdAAEAAAAAAA4AAACdAAEAAAAAABMAIwCdAAMAAQQJAAAALADAAAMAAQQJAAEAFADsAAMAAQQJAAIADgEAAAMAAQQJAAMAFAEOAAMAAQQJAAQAJAEiAAMAAQQJAAUAFgFGAAMAAQQJAAYAFAFcAAMAAQQJAAcAAAFwAAMAAQQJAAgALgFwAAMAAQQJAAkADgGeAAMAAQQJAAoATgGsAAMAAQQJAAsAAAH6AAMAAQQJAAwAAAH6AAMAAQQJAA0AAAH6AAMAAQQJAA4AAAH6AAMAAQQJABMARgH6Q29weXJpZ2h0IFVua25vd24gMjAyMG1vb25zY3JpcHRSZWd1bGFybW9vbnNjcmlwdG1vb25zY3JpcHQgUmVndWxhclZlcnNpb24gMS4wbW9vbnNjcmlwdGh0dHBzOi8vcGl4ZWwtZm9yZ2UuY29tVW5rbm93bm1vb25zY3JpcHQgd2FzIGNyZWF0ZWQgdXNpbmcgUGl4ZWxGb3JnZVNwaGlueCBvZiBibGFjayBxdWFydHoganVkZ2UgbXkgdm93AEMAbwBwAHkAcgBpAGcAaAB0ACAAVQBuAGsAbgBvAHcAbgAgADIAMAAyADAAbQBvAG8AbgBzAGMAcgBpAHAAdABSAGUAZwB1AGwAYQByAG0AbwBvAG4AcwBjAHIAaQBwAHQAbQBvAG8AbgBzAGMAcgBpAHAAdAAgAFIAZQBnAHUAbABhAHIAVgBlAHIAcwBpAG8AbgAgADEALgAwAG0AbwBvAG4AcwBjAHIAaQBwAHQAaAB0AHQAcABzADoALwAvAHAAaQB4AGUAbAAtAGYAbwByAGcAZQAuAGMAbwBtAFUAbgBrAG4AbwB3AG4AbQBvAG8AbgBzAGMAcgBpAHAAdAAgAHcAYQBzACAAYwByAGUAYQB0AGUAZAAgAHUAcwBpAG4AZwAgAFAAaQB4AGUAbABGAG8AcgBnAGUAUwBwAGgAaQBuAHgAIABvAGYAIABiAGwAYQBjAGsAIABxAHUAYQByAHQAegAgAGoAdQBkAGcAZQAgAG0AeQAgAHYAbwB3AAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAA==) format("truetype")}
 *{box-sizing:border-box}body{margin:0;background:#0b0b19;color:#f1edff;font:16px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif}header,main{max-width:1360px;margin:auto;padding:30px clamp(16px,4vw,62px)}header{border-bottom:1px solid #35335a}small,.sub{color:#b7afd1}.brand{font:600 14px monospace;letter-spacing:.2em;color:#e4d8ff}h1{margin:6px 0;font-size:clamp(32px,4vw,54px);letter-spacing:.02em}p{margin:4px 0}main{display:flex;gap:24px;align-items:flex-start}section{flex:1;min-width:0}h2{font-size:18px;margin:0 0 16px}article{background:#151428;border:1px solid #393453;border-radius:10px;padding:18px;margin-bottom:16px;display:grid;grid-template-columns:minmax(160px,.95fr) minmax(180px,1fr);gap:22px;align-items:center}figure{margin:0;position:relative}canvas{width:100%;display:block;image-rendering:pixelated;border-radius:4px}.frame{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 1px #121022;pointer-events:none}.words{display:flex;gap:12px;flex-wrap:wrap}.word{display:inline-flex;gap:2px}button,input{font:inherit;color:inherit}button{cursor:pointer;background:#272340;border:1px solid #615980;border-radius:6px}.tile{padding:0 2px;background:transparent;border:0;display:grid;justify-items:center}.glyph{font:24px/1.4 MoonScript,sans-serif}.guess{font:16px monospace;color:#ffdc91;border-bottom:1px solid #837ba0;height:22px;min-width:1em;text-align:center}aside{position:sticky;top:12px;width:208px;flex-shrink:0;background:#1c1933;border:1px solid #51476b;border-radius:10px;padding:14px;max-height:calc(100dvh - 24px);overflow:auto}aside{overscroll-behavior-y:contain}
 #keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#guessStatus{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#keys input.guess-conflict,.guess.guess-conflict{color:#ff8395}
+#keys input.guess-conflict{border-bottom-color:#ff8395}
 label{display:grid;justify-items:center;background:#110f22;padding:4px;border-radius:5px}
 input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid #787090;text-align:center;color:#ffdc91;font:16px monospace}
 input:focus{outline:2px solid #ffe5ab}
@@ -104,10 +107,10 @@ header h1{font-size:clamp(24px,6.4vw,36px);overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
-<header><h1 id="pageTitle" aria-label="Monomoon Character Map">Monomoon Character Map</h1><div class="save-actions"><button id="loadSave" title="从电脑读取存档" aria-label="从电脑读取存档"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<header><h1 id="pageTitle" aria-label="Monomoon Character Map">Monomoon Character Map</h1><div class="save-actions"><button id="loadSave" title="Open local save" aria-label="Open local save"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="7" y="16" width="22" height="13" rx="1.4"/><path d="M7 29l-3 3h28l-3-3"/>
 <path class="outgoing" d="M18 12V2m-4 4 4-4 4 4"/>
-</svg></button><input hidden type="file" id="saveFile" accept=".cfg"><small role="status" id="saveStatus"></small><button hidden id="clearSave" title="移除存档筛选" aria-label="移除存档筛选">×</button></div><details class="about"><summary aria-label="关于这个工具" title="关于这个工具"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg></summary>
+</svg></button><input hidden type="file" id="saveFile" accept=".cfg"><small role="status" id="saveStatus"></small><button hidden id="clearSave" title="Clear save filter" aria-label="Clear save filter">×</button></div><details class="about"><summary aria-label="关于这个工具" title="关于这个工具"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg></summary>
 <div class="about-panel" lang="en">
 <section aria-labelledby="about-tool">
 <h2 id="about-tool">How to use it</h2>
@@ -120,8 +123,9 @@ header h1{font-size:clamp(24px,6.4vw,36px);overflow-wrap:anywhere}}
 <p><a href="https://store.steampowered.com/app/3285880/MONOMOON/" target="_blank" rel="noopener">MONOMOON on Steam ↗</a> · A masterpiece for anyone who loves exploring and solving tough puzzles.</p>
 </section>
 <div class="credit">Tool by <strong>LCAR979</strong> · <a href="https://github.com/LCAR979/monomoon" target="_blank" rel="noopener">Source on GitHub</a><div class="contact-line"><a id="contactEmail" href="mailto:tcoperator07@gmail.com">tcoperator07@gmail.com</a><button type="button" id="copyEmail" aria-label="Copy email" title="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-pages"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></g><path class="copy-check" d="m4 12 5 5L20 6"/></svg></button></div><div id="copyStatus" role="status"></div></div></div></details></header>
-<main><section aria-label="场景记录"><div class="bulk-actions" role="group" aria-label="批量操作记录"><button id="bulkEye"></button><button id="bulkFold" class="fold"></button></div><div id="records"></div></section><aside aria-label="猜测字母表"><div id="keys"></div></aside></main>
-<dialog id="preview" aria-label="场景放大预览"><button class="dismiss" aria-label="关闭预览" autofocus>×</button><div id="largeImage"></div></dialog>
+<main><section aria-label="Inscription records"><div class="bulk-actions" role="group" aria-label="Manage all records"><button id="bulkEye"></button><button id="bulkFold" class="fold"></button></div><div id="records"></div></section><aside aria-label="Alphabet guesses"><div id="keys"></div></aside></main>
+<div id="guessStatus" role="status"></div>
+<dialog id="preview" aria-label="Image preview"><button class="dismiss" aria-label="Close preview" autofocus>×</button><div id="largeImage"></div></dialog>
 <script>
 const about=document.querySelector('.about');
 const copyEmail=document.getElementById('copyEmail');
@@ -148,7 +152,7 @@ about.addEventListener('keydown',event=>{
 });
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const solvedPreview=new URLSearchParams(location.search).get('demo')==='solved';
-function symbolName(key){return '图符 '+(order.indexOf(key)+1)}
+function symbolName(key){return 'rune '+(order.indexOf(key)+1)}
 const inscriptions=[
  {
   "text": "FIX\nROPE",
@@ -1218,14 +1222,23 @@ const order='MWBQTONGXCDARFJEKHZLUVSPYI';
 const colors=['#ffdc91','#a6c6ff','#d3abfd'];
 const storageKey='moon-notebook.demo.guess.';
 const guesses={},inputs={},slots={};
+const guessStatus=document.getElementById('guessStatus');
 function update(){
  const solved=Array.from(alphabet).every(key=>guesses[key]===key);
  pageTitle.classList.toggle('decoded',solved);
 
+ const counts=new Map();
+ for(const value of Object.values(guesses)){
+  if(value)counts.set(value,(counts.get(value)||0)+1);
+ }
  for(const key of alphabet){
   const value=guesses[key]||'';
-
-  for(const slot of slots[key]||[])slot.textContent=value;
+  const repeated=counts.get(value)>1;
+  inputs[key].classList.toggle('guess-conflict',repeated);
+  for(const slot of slots[key]||[]){
+   slot.textContent=value;
+   slot.classList.toggle('guess-conflict',repeated);
+  }
  }
 }
 for(const key of order){
@@ -1233,13 +1246,27 @@ for(const key of order){
  else try{guesses[key]=localStorage.getItem(storageKey+key)||''}catch{}
  const label=document.createElement('label'),input=document.createElement('input');
  label.innerHTML='<span class="glyph">'+key+'</span>';
- input.value=guesses[key];input.setAttribute('aria-label','猜测'+symbolName(key));
+ input.value=guesses[key];input.setAttribute('aria-label','Guess for '+symbolName(key));
  input.autocomplete='off';input.spellcheck=false;
  input.onfocus=()=>input.select();
+ input.onblur=()=>{guessStatus.textContent=''};
  input.oninput=()=>{
   const value=input.value.toUpperCase().replace(/[^A-Z]/g,'').slice(-1);
+  const changed=guesses[key]!==value;
   input.value=guesses[key]=value;update();
-  if(!solvedPreview) try{localStorage.setItem(storageKey+key,value)}catch{input.title='当前浏览器无法保存此次猜测'}
+  const matching=value ? [...order].filter(other=>guesses[other]===value) : [];
+  guessStatus.textContent=matching.length>1 ? `Letter ${value} is assigned to ${matching.length} runes.` : '';
+  if(changed && matching.length>1 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(const other of matching){
+    const field=inputs[other];
+    for(const animation of field.getAnimations())animation.cancel();
+    field.animate(
+     [{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],
+     {duration:120,iterations:3}
+    );
+   }
+  }
+  if(!solvedPreview) try{localStorage.setItem(storageKey+key,value)}catch{input.title='This browser could not save your guess.'}
  };
  label.append(input);keys.append(label);inputs[key]=input;
 }
@@ -1365,7 +1392,7 @@ function finishDrag(commit){
 }
 function createHandle(row){
  const handle=document.createElement('button');
- handle.className='grip';handle.title='拖动排序，或用上下方向键移动';handle.setAttribute('aria-label',handle.title);
+ handle.className='grip';handle.title='Drag to reorder, or use the up and down arrow keys';handle.setAttribute('aria-label',handle.title);
  handle.innerHTML='<svg viewBox="0 0 16 20" aria-hidden="true" fill="currentColor">'+[4,10,16].map(y=>[5,11].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="1.6"/>').join('')).join('')+'</svg>';
  row.onpointerdown=e=>{
   if(drag||!e.isPrimary||e.button!==0)return;
@@ -1408,8 +1435,8 @@ function refreshFilter(){
  records.append(...visited,...unvisited);
  syncBulk();
  clearSave.hidden=!profile;
- saveStatus.textContent=profile?.needsReload?'请重新读取存档以应用最新进度筛选':
-  profile?'存档 '+profile.slot+' · '+visited.length+' / '+cards.length+' 条符合进度':'';
+ saveStatus.textContent=profile?.needsReload?'Reopen your save to update the progress filter.':
+  profile?'Save '+profile.slot+' · '+visited.length+' / '+cards.length+' records match your progress':'';
 }
 let revision=0;
 loadSave.onclick=()=>saveFile.click();
@@ -1420,7 +1447,7 @@ saveFile.onchange=async()=>{
   const next=parseProgress(await file.text());if(version!==revision)return;
   profile=next;try{localStorage.setItem(profileKey,JSON.stringify(next));localStorage.removeItem(legacyProfileKey)}catch{}
   refreshFilter();
- }catch{if(version===revision)saveStatus.textContent='读取失败，请选择 SavedGames 中的 save_数字.cfg'}
+ }catch{if(version===revision)saveStatus.textContent='Could not read the save. Choose a save_*.cfg file from the SavedGames folder.'}
 };
 clearSave.onclick=()=>{revision++;profile=null;try{localStorage.removeItem(profileKey);localStorage.removeItem(legacyProfileKey)}catch{}refreshFilter()};
 for(const [index,record] of inscriptions.entries()){
@@ -1432,7 +1459,7 @@ for(const [index,record] of inscriptions.entries()){
    const photo=document.createElement('img');
    photo.src=detail?record.detail:record.image;photo.loading='lazy';photo.alt='';
    const opener=document.createElement('button');
-   opener.className='zoom';opener.setAttribute('aria-label',detail?'放大文字局部':'放大场景图片');
+   opener.className='zoom';opener.setAttribute('aria-label',detail?'Enlarge inscription detail':'Enlarge room image');
    opener.append(photo);
    if(!detail){
     const frame=document.createElement('span');frame.className='frame';
@@ -1457,7 +1484,7 @@ for(const [index,record] of inscriptions.entries()){
    if(!alphabet.includes(key)){lineEl.append(document.createTextNode(key));continue}
    const tile=document.createElement('button');tile.className='tile';
    tile.innerHTML='<span class="glyph">'+key+'</span><span class="guess"></span>';
-   tile.setAttribute('aria-label','填写'+symbolName(key));
+   tile.setAttribute('aria-label','Enter a guess for '+symbolName(key));
    (slots[key]??=[]).push(tile.lastChild);
    tile.onclick=()=>{inputs[key].focus({preventScroll:true});inputs[key].scrollIntoView({block:'nearest'})};
    lineEl.append(tile);
@@ -1482,7 +1509,7 @@ for(const [index,record] of inscriptions.entries()){
   row.classList.toggle('compact',compact && !concealed && !gated);
   fold.disabled=concealed||gated;
 
-  fold.title=compact?'展开完整记录':'折叠成一行';
+  fold.title=compact?'Expand record':'Collapse record';
   fold.setAttribute('aria-label',fold.title);
   fold.setAttribute('aria-expanded',String(!compact&&!fold.disabled));
  }
@@ -1505,7 +1532,7 @@ for(const [index,record] of inscriptions.entries()){
   row.classList.toggle('gated',gated);toggle.disabled=gated;
   row.classList.toggle('concealed',gated||concealed);
   renderFold();
-  const label=gated?'当前存档未确认发现':concealed?'显示这条记录':'隐藏这条记录';
+  const label=gated?'Locked by save progress':concealed?'Show record':'Hide record';
   toggle.title=label;toggle.setAttribute('aria-label',label);
   toggle.setAttribute('aria-expanded',String(!gated&&!concealed));
  }
@@ -1526,8 +1553,8 @@ function syncBulk(){
  const visible=eligible.filter(({row})=>!row.classList.contains('concealed'));
  const expanded=visible.some(({row})=>!row.classList.contains('compact'));
  for(const [button,action,label,disabled] of [
-  [bulkEye,visible.length?'hide':'show',visible.length?'全部隐藏':'全部解除隐藏',!eligible.length],
-  [bulkFold,expanded?'fold':'expand',expanded?'全部折叠':'全部展开',!visible.length]
+  [bulkEye,visible.length?'hide':'show',visible.length?'Hide all records':'Show all records',!eligible.length],
+  [bulkFold,expanded?'fold':'expand',expanded?'Collapse all records':'Expand all records',!visible.length]
  ]){
   button.dataset.action=action;button.title=label;button.setAttribute('aria-label',label);button.disabled=disabled;
  }
