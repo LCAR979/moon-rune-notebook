@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monomoon Character Map | MONOMOON Alphabet Decoder</title>
+<meta name="description" content="An interactive MONOMOON rune and alphabet notebook. Test letter guesses across room screenshots and filter inscriptions by progress using a local save file. 《MONOMOON 幻月迷踪》月文字母表与符文解谜工具。">
+<meta name="author" content="LCAR979">
+<link rel="canonical" href="https://lcar979.github.io/monomoon/">
+<meta property="og:url" content="https://lcar979.github.io/monomoon/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monomoon Character Map | MONOMOON Alphabet Decoder">
+<meta property="og:description" content="An interactive MONOMOON rune and alphabet notebook. Test letter guesses across room screenshots and filter inscriptions by progress using a local save file.">
+<style>
+/* Existing MoonScript typeface from monomoonwiki.netlify.app/fonts/moonscript.ttf */
+@font-face{font-family:MoonScript;src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMiJPJ0oAAAEoAAAAYGNtYXAAiQErAAACAAAAAERnbHlmWNEJPwAAAoQAAA1eaGVhZCw5+/gAAACsAAAANmhoZWEAKAA0AAAA5AAAACRobXR4AeYAAwAAAYgAAAB4bG9jYTI7Lv4AAAJEAAAAPm1heHAAKQA0AAABCAAAACBuYW1lcw1luwAAD+QAAAPGcG9zdAADAB4AABOsAAAAIAABAAAAAQAABszkl18PPPUACwAYAAAAAOaGUngAAAAA5oZsVgAAAAAADwAVAAAACAACAAAAAAAAAAEAAAAVAAAAAwASAAAAAwAPAAEAAAAAAAAAAAAAAAAAAAAeAAEAAAAeADIACgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAgAQAZAABQAEAA4ADgAA//kADgAOAAAADgADAAcAAAAABgAAAAAAAAAAAAABAAAAAAAAAAAAAAAAICAgIABAACAAoAAVAAAAAwAVAAAAAAABAAAAAAAAABUAAAAgAAEABgAAAAAAAAAGAAAAEgAAABIAAAASAAMAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAAGAAAAAAACAAAAAwAAABQAAwABAAAAFAAEADAAAAAIAAgAAgAAACAAWgCg//8AAAAgAEEAoP///+L/wv99AAEAAAAAAAAAAAAAAAAAAAAAAE4AmgDoASABXgGbAdcCIgJeAqwC5gNAA4EDvQPeBBAETwSEBMwFFAVABXMFuQYUBmoGrwavAAAABgAAAAAADwAVAA0AEQAVABkAJwArAAARIRkBIREhGQEhGQMBIREhASERKQIRKQIZBCEZASERIREBIREhAAMAA//9//0AAwAD//0AAwAD//0AAwAD//0AAwAD//3//QAD//oAA//9AAYAAwADAAMAAwAD//3//f/9//3/+gAD//oAAwADAAMAAwADAAMAA//9//3//f/9AAYAAwAACgAAAAAADwAVAAMABwALAA8AEwAXABsAHwAjACcAAAEhESEBIREpAhEpAhEpAhEpAhEhASERKQIRKQIRKQIRIQADAAP//QADAAP//QADAAP//f/9AAP//QADAAP//QADAAP//f/3AAP//f/9AAP//QADAAP//QADAAP//QADAAP/+gADAAMAAwADAAP/+gADAAMAAwADAAAHAAMAAAAPABUAAwALABMAFwAbACEAKQAAKQERKQIZAiEZAQEhGQIhGQEBIREhESERIQEhGQEhEQEpAhEpAgADAAP//QADAAP//QAGAAP//f/9AAP//QAD//3/+gAD//0AAwADAAMAA//9//3//QADAAMAAwAD//3//f/9AAMAAwAD//3//QAGAAP/8QADAAkAAwAD//0AAwADAAADAAAAAAAPABUABQAZAB8AAAERIRkBIQEhGQQhESERIRkEIREhGQEhGQEhAA///QAD//QAAwADAAP//f/9//3//QADAAkAA//9//0ACf/9//3//f/9//0AAwADAAMAAwADAAMAA//9//oAA//9//0ABQAAAAAADwAVAAMACQATABcAIQAAMSERIQEpAREpAQEZAiEZAyERIREhAREhGQMhGQEAA//9AAkAAwAD//3//f/9//0AAwAD//0ACf/9AAMAAwAPAAP/8QADAAMAA//9//3//f/9AAwAA//3AAP//f/9//3//QADAAMAAAcAAAAAAA8AFQADAAcADwATABcAGwAfAAAxIREpAhEpAhkCIRkBASERIQEhESEBIREpAhEhAAP//QADAAP//QADAAP//QADAAP//QADAAP//f/3AAP//f/9AAP//QADAAMAAwADAAP//f/9//oAA//6AAMADAADAAMABAAAAAAADwAVAA0AEwAZACEAAAEZAiEZBSEZAikBESkBAREhGQEhESERKQIRIQAD//0AAwADAAP//f/9AAn//QADAAP//f/9//0AAwAMAAMAAwAD//3//f/9//3//f/9AAMAA//3AAMAAwAD//3//QAMAAP//QAACAAAAAAADwAVAAMACQAPABMAFwAdACEAJwAAKQERKQIZASERASEZASERASERKQIRKQIZASERASERKQIZASERAAYAA//9//0AA//9AAYAA//9//0AA//9//0AA//9//0AA//9AAkAA//9AAMAA//9AAMAAwAD//3//QADAAP//QADAAMAAwADAAP//f/6AAMAAwAD//0ABAAAAAAADwAVAA0AFQAbACMAACkBGQUhGQQpAREpAhEhASERKQEZAiEZAiERAAwAA//9//oAA//9//3//QADAAYAA//9//3//QADAAMAAwADAAMAAwAD//3//f/9//3//QAD//0ADwAD//3//QAD//3//f/9AAMABwAAAAAADwAVAAUAEwAZAB0AIQAlACkAAAERIRkBIQEZBCEZBSEBIREpAREBIREhASERIQEhESkCESEADP/9AAP/9//9AAMAAwAD//3//QAGAAP//QADAAP//f/9AAP//f/9AAP//QAGAAP//f/9AAMAAwADAAMAAwAD//3//f/9//3//f/9//0AA//9ABIAA//6AAP/+gADAAMAAgAAAAAADwAVAB0AIQAAAREhGQEpAhkDIREpAhEhGQIpARkBIRkCASERIQAP//3//f/9//3//QADAAMAA//9AAMAAwAD//oAA//9ABIAA//9//3//f/9//3//f/9AAMAAwADAAP//f/9AAMAAwAD//QAAwAJAAAAAAAPABUAAwAHAAsADwAfACMAJwArAC8AADEhESkCESEBIREhASERIQEhESkBESkBESERKQERKQEBIREpAhEhASERKQIRIQAD//0AAwAD//0ABgAD//0AAwAD//3/+gADAAMAA//9//3//f/9//0AAwAD//0AA//9//0AA//9AAkAA//9AAMAA//9AAMAA//9AAP/+gADAAMAAwADAAP//f/9AAYAAwAD//oAAwADAAACAAAAAAAPABUAHwArAAAxIREpAhEhGQQhGQQhGQQhGQUBIRkEIRkDAAMAAwADAAP//f/9//3//QAMAAP//QADAAMAAwADAAMAAwAD//3//f/9//3//QADAAMAAwADAAP//f/9//3//f/9//0AAwADAAMAAwADAAP//f/9//3//QAABAAAAAAADwAVABUAGQAdACEAACkCESEZAyERIREhGQEhESEZAikBESERIREhASERIQAGAAMAA//9AAP//f/9//0AAwAGAAP//QAD//3/9AAD//0AAwADAAMAAwADAAMAA//9//3//f/9//3//QADAAwAA//0AAMAAwAAAAYADwAMAAUACwAPAAABKQERKQMRKQERKQERIQADAAMAA//9//0ACQAD//3//f/3AAP//QAGAAMAA//9AAMAAwAAAAAADwAVAAMAFwAbAAApAREpAhEpAxEpARkCIRkCKQERASERIQADAAP//f/9AAMAAwADAAMAA//9//3//f/9//0AAwAD//0AAwADAAMAAwADAAP//f/9//3//QAMAAMAAAUAAAAAAA8AFQAHAAsAFwAbACUAACkBESkCESEBIREhGQQhGQQpAhEpAhkDIRkCAAwAA//9//3//QAD//oAA//9//0AAwADAAP//QADAAP//QAD//0AAwADAAMAAwADAAMAA//9//3//f/9//0AAwADAAMAAwAD//3//f/9AAQAAAAAAA8AFQADABUAGQAdAAApAREpAhkFKQIRKQEZAwEhESEBIREhAAkAA//9AAMAA//9//3//QADAAP/9wAD//3//QAD//0AAwADAAMAAwADAAMAA//9//3//f/9//0ACQAD//oAAwAFAAAAAAAPABUABQAJABkAHwAlAAARKQERKQEBIREhAREhESkBESkBGQEhGQEhEQEhESkBEQEhGQEhEQADAAP//f/9AAYAA//9AAb//f/9//0AAwADAAMAA//3AAP//f/9//0AA//9ABIAA//6AAP/+gAD//3//f/9//0AAwADAAP/9AAD//0AAwADAAP//QADAAAAAAAPABUAIQAlACkAAAEhESkBESkEESkBESkBESkBGQEhESkCESEZASkBGQEhESEBIREhAAMAA//9//0AAwADAAMAAwAD//3//QADAAP//f/9AAP//f/9//0AA//9//0AA//9AAwAA//9AAb//f/9AAMAAwADAAMAAwAD//3//f/9//0ADAAD//0AAwADAAAAAAAPABUABQARABcAABEpAREpAQERIRkEIRkDKQERKQEAAwAD//3//QAJ//0AAwADAAP//f/9ABIAA//6AAP//f/9//3//f/9AAMAAwAD//QAAwAABAAAAAAADwASAAsAEQAXAB0AADEpBBEpBBEpAREpAxkBIREBKQERKQEAAwADAAMAAwAD//3//f/9//3//QADAAP//f/9AAYAA//9AAMAAwAD//3//QADAAMAAwADAAP//QADAAMABQAAAAAADwAVAAMAGwAfACMAJwAAESERIQERIRkEIRkBIRkBIRkEIRkBIREhESERIREhASERIQAD//0ABv/9AAMAAwAD//3//QAD//0AA//9AAYAA//9ABIAA//6AAP//f/9//3//f/9AAMAA//9//0AAwADAAMAAwAD//3//f/0AAMADwAD/+sAAwAIAAAAAAAPABUABQALAA8AEwAdACEAKQAxAAAxIRkBIREBKQERKQEBIREhASERIQEhGQMhGQIBIREpAhkCIRkBASEZAiEZAQAD//0AAwADAAP//f/9AAYAA//9AAMAA//9//QAA//9AAkAA//9//0AA//9AAYAA//9AAMAA//9AAMAA//6AAP/+gADAAYAAwADAAMAA//9//3//f/9AAMAAwADAAP//f/9//0AAwADAAP//f/9AAcAAAAAAA8AFQADAA0AEQAbACMAKQAvAAAxIREpAhEhESERKQIBIREhASEZAyEZAgEpAhEpAgERIRkBIQEpAREpAQAD//0AAwADAAMAA//9//3//QAJAAP//f/0AAP//QADAAMAAwAD//3//f/9AAz//QAD//cAAwAD//3//QAD//0AAwAD//oAAwADAAMAAwADAAP//f/9//0ACQAD//oAA//9//3//QADAAAEAAAAAAAPABUAFwAdACEAKQAAKQEZBiEZAikDESkCESERASkBESkDESEBKQIRKQIADAAD//3//f/9//3//QADAAMAAwAD//QAAwAD//3//QAGAAP//f/6AAMAAwAD//3//f/9AAMAAwADAAMAAwADAAP//f/9//3//f/9//3//QADAAMACQADAAAAAAAAIAGGAAEAAAAAAAAAFgAAAAEAAAAAAAEACgAWAAEAAAAAAAIABwAgAAEAAAAAAAMACgAnAAEAAAAAAAQAEgAxAAEAAAAAAAUACwBDAAEAAAAAAAYACgBOAAEAAAAAAAcAAABYAAEAAAAAAAgAFwBYAAEAAAAAAAkABwBvAAEAAAAAAAoAJwB2AAEAAAAAAAsAAACdAAEAAAAAAAwAAACdAAEAAAAAAA0AAACdAAEAAAAAAA4AAACdAAEAAAAAABMAIwCdAAMAAQQJAAAALADAAAMAAQQJAAEAFADsAAMAAQQJAAIADgEAAAMAAQQJAAMAFAEOAAMAAQQJAAQAJAEiAAMAAQQJAAUAFgFGAAMAAQQJAAYAFAFcAAMAAQQJAAcAAAFwAAMAAQQJAAgALgFwAAMAAQQJAAkADgGeAAMAAQQJAAoATgGsAAMAAQQJAAsAAAH6AAMAAQQJAAwAAAH6AAMAAQQJAA0AAAH6AAMAAQQJAA4AAAH6AAMAAQQJABMARgH6Q29weXJpZ2h0IFVua25vd24gMjAyMG1vb25zY3JpcHRSZWd1bGFybW9vbnNjcmlwdG1vb25zY3JpcHQgUmVndWxhclZlcnNpb24gMS4wbW9vbnNjcmlwdGh0dHBzOi8vcGl4ZWwtZm9yZ2UuY29tVW5rbm93bm1vb25zY3JpcHQgd2FzIGNyZWF0ZWQgdXNpbmcgUGl4ZWxGb3JnZVNwaGlueCBvZiBibGFjayBxdWFydHoganVkZ2UgbXkgdm93AEMAbwBwAHkAcgBpAGcAaAB0ACAAVQBuAGsAbgBvAHcAbgAgADIAMAAyADAAbQBvAG8AbgBzAGMAcgBpAHAAdABSAGUAZwB1AGwAYQByAG0AbwBvAG4AcwBjAHIAaQBwAHQAbQBvAG8AbgBzAGMAcgBpAHAAdAAgAFIAZQBnAHUAbABhAHIAVgBlAHIAcwBpAG8AbgAgADEALgAwAG0AbwBvAG4AcwBjAHIAaQBwAHQAaAB0AHQAcABzADoALwAvAHAAaQB4AGUAbAAtAGYAbwByAGcAZQAuAGMAbwBtAFUAbgBrAG4AbwB3AG4AbQBvAG8AbgBzAGMAcgBpAHAAdAAgAHcAYQBzACAAYwByAGUAYQB0AGUAZAAgAHUAcwBpAG4AZwAgAFAAaQB4AGUAbABGAG8AcgBnAGUAUwBwAGgAaQBuAHgAIABvAGYAIABiAGwAYQBjAGsAIABxAHUAYQByAHQAegAgAGoAdQBkAGcAZQAgAG0AeQAgAHYAbwB3AAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAA==) format("truetype")}
+*{box-sizing:border-box}body{margin:0;background:#0b0b19;color:#f1edff;font:16px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif}header,main{max-width:1360px;margin:auto;padding:30px clamp(16px,4vw,62px)}header{border-bottom:1px solid #35335a}small,.sub{color:#b7afd1}.brand{font:600 14px monospace;letter-spacing:.2em;color:#e4d8ff}h1{margin:6px 0;font-size:clamp(32px,4vw,54px);letter-spacing:.02em}p{margin:4px 0}main{display:flex;gap:24px;align-items:flex-start}section{flex:1;min-width:0}h2{font-size:18px;margin:0 0 16px}article{background:#151428;border:1px solid #393453;border-radius:10px;padding:18px;margin-bottom:16px;display:grid;grid-template-columns:minmax(160px,.95fr) minmax(180px,1fr);gap:22px;align-items:center}figure{margin:0;position:relative}canvas{width:100%;display:block;image-rendering:pixelated;border-radius:4px}.frame{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 1px #121022;pointer-events:none}.words{display:flex;gap:12px;flex-wrap:wrap}.word{display:inline-flex;gap:2px}button,input{font:inherit;color:inherit}button{cursor:pointer;background:#272340;border:1px solid #615980;border-radius:6px}.tile{padding:0 2px;background:transparent;border:0;display:grid;justify-items:center}.glyph{font:24px/1.4 MoonScript,sans-serif}.guess{font:16px monospace;color:#ffdc91;border-bottom:1px solid #837ba0;height:22px;min-width:1em;text-align:center}aside{position:sticky;top:12px;width:208px;flex-shrink:0;background:#1c1933;border:1px solid #51476b;border-radius:10px;padding:14px;max-height:calc(100dvh - 24px);overflow:auto}aside{overscroll-behavior-y:contain}
+#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+label{display:grid;justify-items:center;background:#110f22;padding:4px;border-radius:5px}
+input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid #787090;text-align:center;color:#ffdc91;font:16px monospace}
+input:focus{outline:2px solid #ffe5ab}
+.inscription{min-width:0;display:grid;gap:12px}
+@media(max-width:880px){article{grid-template-columns:1fr}aside{width:174px}}
+@media(max-width:640px){header,main{padding:14px}main{gap:8px}article{padding:8px;gap:10px}aside{width:80px;padding:5px}#keys{grid-template-columns:repeat(2,1fr);gap:3px}.words{gap:5px}.word{gap:0}.glyph{font-size:20px}}
+figure img{display:block;width:100%;border-radius:4px}
+.frame{border:0;outline:1.5px solid;box-shadow:none}
+article{grid-template-columns:minmax(150px,.72fr) minmax(0,1.45fr)}
+.text-only{display:block}
+.inscription{grid-template-columns:minmax(0,1fr);gap:14px;padding:3px}
+.source-line{display:flex;flex-wrap:wrap;align-items:start;row-gap:4px;min-height:.7em}
+.inscription:has(.source-line + .source-line) .source-line:not(:empty){border-inline-start:2px solid #5b5076;padding-inline-start:8px}
+.source-line .glyph{font-size:19px}.source-line .tile{min-width:1em}
+@media(max-width:880px){article{grid-template-columns:minmax(0,1fr)}}
+article{position:relative;padding-top:44px}
+.visibility,.dismiss{display:grid;place-items:center;width:40px;height:36px;padding:8px}
+.visibility{position:absolute;right:5px;top:4px;background:transparent;border-color:transparent;color:#c8bddf}
+.visibility svg{width:20px}.visibility:hover,.visibility:focus-visible{background:#35304c}
+.visibility .slash{display:none}.concealed .slash{display:block}
+article.concealed{display:grid;place-items:center;grid-template-columns:1fr;min-height:74px;padding:10px}
+.concealed>.inscription,.concealed>figure{display:none}
+.zoom{position:relative;display:block;width:100%;border:0;padding:0;cursor:zoom-in;background:transparent}
+#preview{padding:0;border:0;overflow:visible;background:transparent;color:#fff;max-width:none;max-height:none}
+#preview::backdrop{background:#080715ed}
+#preview .dismiss{margin:0 0 7px auto;background:#1c1933;font-size:24px;line-height:1;padding:0}
+#preview img{display:block;width:100%;height:auto}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#loadSave,#clearSave{width:38px;height:38px;padding:7px}#loadSave svg{width:100%;height:100%}
+article.gated{min-height:64px}article.gated button:disabled{cursor:default;opacity:.55}
+.grip{position:absolute;left:5px;top:4px;display:grid;place-items:center;width:40px;height:36px;padding:0;touch-action:none;user-select:none;cursor:grab;background:transparent;border-color:transparent;color:#b8b0cd}
+.grip:hover,.grip:focus-visible{background:#35304c}.grip svg{width:16px;height:20px}
+.drag-source{outline:1px dashed #e3d7fa}.drag-source .grip{cursor:grabbing}
+.drop-before::before,.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;background:#ffdc91;pointer-events:none}
+.drop-before::before{top:-8px}.drop-after::after{bottom:-8px}
+
+header{background:linear-gradient(108deg,#191630 0%,#111126 54%,#0b0b19 100%);justify-content:flex-start}
+header h1{color:#fff3cf;font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.05}
+.save-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+#saveStatus:empty{display:none}
+#loadSave{display:grid;place-items:center;width:48px;height:48px;padding:6px;color:#d8cdee;background:#221d38;border:1px solid #625578;border-radius:8px}
+#loadSave:hover,#loadSave:focus-visible{color:#fff3cf;background:#322943;border-color:#ffdc91}
+#loadSave .outgoing{stroke:#ffdc91}
+button:focus-visible{outline:2px solid #ffdc91;outline-offset:2px}
+@media(max-width:640px){header{display:grid;grid-template-columns:minmax(0,1fr) auto}.save-actions{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:wrap}.about{grid-column:2;grid-row:1}#loadSave{width:44px;height:44px}}
+.record-actions{position:absolute;top:4px;right:5px;display:flex;align-items:center}
+.record-actions button{position:static;width:36px;height:36px;display:grid;place-items:center;border:0;background:transparent;color:#c8bddf;padding:6px}
+.record-actions button:not(:disabled):hover{background:#35304c}
+.record-actions button:disabled{opacity:.35}
+.fold svg{width:20px;height:20px}.fold .expand-arrows,.compact .fold .compress-arrows{display:none}.compact .fold .expand-arrows{display:inline}.excerpt{display:none}
+article.compact,article.concealed{height:64px;min-height:64px;padding:7px 122px 7px 12px;display:flex;align-items:center;gap:12px}
+.compact>figure{width:36px;flex:none}.compact .inscription{display:none}
+.compact .excerpt{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:19px/1.4 MoonScript,system-ui}
+@media(max-width:640px){.record-actions button{width:30px}.compact>figure{width:30px}
+article.compact,article.concealed{gap:6px;padding-right:100px;padding-left:7px}}
+@media (hover:hover) and (pointer:fine){#records article{cursor:grab;user-select:none}#records .drag-source{cursor:grabbing}}
+.drag-source{box-shadow:0 5px 20px #08071566}
+.bulk-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0;padding:0 5px 12px}
+.bulk-actions button{width:36px;height:36px;display:grid;place-items:center;border:0;background:transparent;padding:6px;color:#c8bddf}
+.bulk-actions button:hover{background:#35304c}.bulk-actions button:disabled{opacity:.35}
+#bulkEye svg{width:20px}#bulkEye .slash{display:none}#bulkEye[data-action="show"] .slash{display:block}
+#bulkFold[data-action="expand"] .expand-arrows{display:inline}#bulkFold[data-action="expand"] .compress-arrows{display:none}
+/* Each source glyph and its guess line form a single input target. */
+.source-line{gap:6px 4px}
+.source-line .tile{min-width:32px;min-height:48px;padding:2px 4px;border-radius:4px;align-content:center}
+.source-line .tile:is(:hover,:focus-visible){background:#302a42}
+.source-line .tile:active{background:#44374d}
+@media(pointer:coarse),(max-width:640px){
+ .source-line .tile{min-width:44px;min-height:52px}
+}
+@media(max-width:640px){.bulk-actions button{width:30px}}
+header h1{min-width:0}
+header h1.decoded{font-family:MoonScript,sans-serif;text-transform:uppercase;letter-spacing:normal}
+@media(max-width:640px){
+header h1{font-size:clamp(24px,6.4vw,36px);overflow-wrap:anywhere}}
+.about{margin-inline-start:auto;position:relative;color:#c8bddf}.about summary{display:grid;place-items:center;width:40px;height:44px;cursor:pointer;list-style:none}.about summary::-webkit-details-marker{display:none}.about summary svg{width:24px;height:24px}.about-panel{position:absolute;right:0;top:100%;z-index:10;width:min(290px,calc(100vw - 32px));background:#211d34;border:1px solid #625578;border-radius:8px;padding:16px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px #08081299}.about-panel{max-height:calc(100dvh - 104px);overflow:auto;overscroll-behavior:contain}.about-panel h2{margin:0 0 6px;color:#f1edff;font-size:14px}.about-panel section+section{margin-top:12px;border-top:1px solid #47405a;padding-top:10px}.about-panel p{margin:0 0 8px}.about-panel section p:last-child{margin-bottom:0}.about a,.credit button{color:#ffdc91}.credit{margin-top:12px;border-top:1px solid #47405a;padding-top:8px}.contact-line{display:flex;align-items:center;gap:6px}.credit button{display:grid;place-items:center;width:36px;height:36px;background:transparent;border:0}.credit button:hover{background:#35304c}.credit svg{width:18px;height:18px}.copy-check,.copied .copy-pages{display:none}.copied .copy-check{display:inline}#copyStatus{font-size:13px;color:#ffdc91}.about summary:focus-visible{outline:2px solid #ffdc91}
+
+.scene-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px}.scene-pair img{width:100%;height:auto}.scene-pair .zoom{min-width:0}.compact .scene-pair{display:block}.compact .scene-pair .zoom+ .zoom{display:none}article.concealed>figure.scene-pair{display:none}
+.compact .excerpt.hint{font:inherit;white-space:normal;line-height:1.2}
+.compact .scene-pair small{display:none}.scene-pair img,#preview img{image-rendering:pixelated}
+/* The moonlit tent screenshot includes a coordinate HUD in its black margin. */
+#largeImage figure{position:relative}
+:is(.zoom,#largeImage figure):has(> img[src="scenes/tentbottom-23-lit.webp"])::after{
+  content:"";position:absolute;left:1%;top:4%;width:9.7%;height:6%;background:#060606;pointer-events:none;
+}
+</style>
+</head>
+<body>
+<header><h1 id="pageTitle" aria-label="Monomoon Character Map">Monomoon Character Map</h1><div class="save-actions"><button id="loadSave" title="从电脑读取存档" aria-label="从电脑读取存档"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="7" y="16" width="22" height="13" rx="1.4"/><path d="M7 29l-3 3h28l-3-3"/>
+<path class="outgoing" d="M18 12V2m-4 4 4-4 4 4"/>
+</svg></button><input hidden type="file" id="saveFile" accept=".cfg"><small role="status" id="saveStatus"></small><button hidden id="clearSave" title="移除存档筛选" aria-label="移除存档筛选">×</button></div><details class="about"><summary aria-label="关于这个工具" title="关于这个工具"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg></summary>
+<div class="about-panel" lang="en">
+<section aria-labelledby="about-tool">
+<h2 id="about-tool">How to use it</h2>
+<p>Guess MONOMOON’s runes using room screenshots and close-ups. Open a local save (.cfg) to filter inscriptions by rooms visited and items collected.</p>
+<p lang="zh-CN">《MONOMOON 幻月迷踪》月文字母表与符文解谜工具，支持本地存档筛选。</p>
+</section>
+<section aria-labelledby="about-sources">
+<h2 id="about-sources">Sources and thanks</h2>
+<p>Artwork, glyphs, and inscriptions are from MONOMOON. Cross-checked against <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3841091280" target="_blank" rel="noopener">Nemo</a>’s annotated screenshots on <a href="https://drive.google.com/drive/folders/1Sz0Z3Btk9sL4RuoEpbcJVgHnG-w6AuVV?usp=sharing" target="_blank" rel="noopener">Google Drive</a>. ❤️ 🌙</p>
+<p><a href="https://store.steampowered.com/app/3285880/MONOMOON/" target="_blank" rel="noopener">MONOMOON on Steam ↗</a> · A masterpiece for anyone who loves exploring and solving tough puzzles.</p>
+</section>
+<div class="credit">Tool by <strong>LCAR979</strong> · <a href="https://github.com/LCAR979/monomoon" target="_blank" rel="noopener">Source on GitHub</a><div class="contact-line"><a id="contactEmail" href="mailto:tcoperator07@gmail.com">tcoperator07@gmail.com</a><button type="button" id="copyEmail" aria-label="Copy email" title="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-pages"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></g><path class="copy-check" d="m4 12 5 5L20 6"/></svg></button></div><div id="copyStatus" role="status"></div></div></div></details></header>
+<main><section aria-label="场景记录"><div class="bulk-actions" role="group" aria-label="批量操作记录"><button id="bulkEye"></button><button id="bulkFold" class="fold"></button></div><div id="records"></div></section><aside aria-label="猜测字母表"><div id="keys"></div></aside></main>
+<dialog id="preview" aria-label="场景放大预览"><button class="dismiss" aria-label="关闭预览" autofocus>×</button><div id="largeImage"></div></dialog>
+<script>
+const about=document.querySelector('.about');
+const copyEmail=document.getElementById('copyEmail');
+const copyStatus=document.getElementById('copyStatus');
+let feedbackTimer;
+copyEmail.addEventListener('click',async()=>{
+ try{
+  await navigator.clipboard.writeText(document.getElementById('contactEmail').textContent);
+  copyEmail.classList.add('copied');
+  copyStatus.textContent='Email copied';
+ }catch{
+  copyEmail.classList.remove('copied');
+  copyStatus.textContent='Select the email address to copy it manually.';
+ }
+ clearTimeout(feedbackTimer);
+ feedbackTimer=setTimeout(()=>{
+  copyEmail.classList.remove('copied');
+  copyStatus.textContent='';
+ },3000);
+});
+document.addEventListener('click',event=>{if(about.open&&!about.contains(event.target)) about.open=false});
+about.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){about.open=false;about.querySelector('summary').focus()}
+});
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const solvedPreview=new URLSearchParams(location.search).get('demo')==='solved';
+function symbolName(key){return '图符 '+(order.indexOf(key)+1)}
+const inscriptions=[
+ {
+  "text": "FIX\nROPE",
+  "location": {
+   "room": [
+    -2,
+    4
+   ]
+  },
+  "concealed": false,
+  "id": "beachhouse-0-fix",
+  "image": "scenes/beachhouse-0.webp",
+  "detail": "scenes/beachhouse-0-fix.webp",
+  "rect": [
+   54.1667,
+   67.3077,
+   4.1667,
+   6.8047
+  ]
+ },
+ {
+  "text": "THESOUR",
+  "location": {
+   "room": [
+    20,
+    6
+   ]
+  },
+  "concealed": false,
+  "id": "firetemplate-1-thesour",
+  "image": "scenes/firetemplate-1.webp",
+  "detail": "scenes/firetemplate-1-thesour.webp",
+  "rect": [
+   83.75,
+   31.8047,
+   8.0833,
+   4.2899
+  ]
+ },
+ {
+  "source": "city_area_decorations",
+  "text": "REMEMBER\nFORGET",
+  "image": "scenes/gemcity-2.webp",
+  "rect": [
+   86.5833,
+   38.3136,
+   8.8333,
+   7.5444
+  ],
+  "id": "city_area_decorations-remember",
+  "concealed": false,
+  "location": {
+   "room": [
+    27,
+    5
+   ]
+  },
+  "detail": "scenes/city_area_decorations-remember.webp"
+ },
+ {
+  "source": "city_area_decorations",
+  "text": "CAUTION",
+  "image": "scenes/gemcity-3.webp",
+  "rect": [
+   80.75,
+   58.1361,
+   7.1667,
+   3.4024
+  ],
+  "id": "city_area_decorations-caution",
+  "concealed": true,
+  "location": {
+   "room": [
+    27,
+    2
+   ]
+  },
+  "detail": "scenes/city_area_decorations-caution.webp"
+ },
+ {
+  "text": "CONCHFOUND",
+  "location": {
+   "item": 2
+  },
+  "concealed": false,
+  "id": "item-pick-ups-4-conchfound",
+  "image": "scenes/item-pick-ups-4.webp",
+  "detail": "scenes/item-pick-ups-4-conchfound.webp",
+  "rect": [
+   30.2632,
+   20.1613,
+   39.4737,
+   7.2581
+  ]
+ },
+ {
+  "text": "INVENTORY",
+  "location": {
+   "item": 2
+  },
+  "concealed": false,
+  "id": "item-pick-ups-4-inventory",
+  "image": "scenes/item-pick-ups-4.webp",
+  "detail": "scenes/item-pick-ups-4-inventory.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
+  "text": "EMBLEMSFOUND",
+  "location": {
+   "item": 32
+  },
+  "concealed": false,
+  "id": "item-pick-ups-5-emblemsfound",
+  "image": "scenes/item-pick-ups-5.webp",
+  "detail": "scenes/item-pick-ups-5-emblemsfound.webp",
+  "rect": [
+   25.6579,
+   20.4301,
+   48.0263,
+   7.2581
+  ]
+ },
+ {
+  "text": "INVENTORY",
+  "location": {
+   "item": 32
+  },
+  "concealed": false,
+  "id": "item-pick-ups-5-inventory",
+  "image": "scenes/item-pick-ups-5.webp",
+  "detail": "scenes/item-pick-ups-5-inventory.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
+  "text": "LYREFOUND",
+  "location": {
+   "item": 16
+  },
+  "concealed": false,
+  "id": "item-pick-ups-6-lyrefound",
+  "image": "scenes/item-pick-ups-6.webp",
+  "detail": "scenes/item-pick-ups-6-lyrefound.webp",
+  "rect": [
+   31.5789,
+   20.1613,
+   35.9649,
+   7.2581
+  ]
+ },
+ {
+  "text": "INVENTORY",
+  "location": {
+   "item": 16
+  },
+  "concealed": false,
+  "id": "item-pick-ups-6-inventory",
+  "image": "scenes/item-pick-ups-6.webp",
+  "detail": "scenes/item-pick-ups-6-inventory.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
+  "source": "item_collected_popup",
+  "text": "MAPFOUND",
+  "image": "scenes/item-pick-ups-7.webp",
+  "rect": [
+   33.5526,
+   20.1613,
+   32.2368,
+   7.2581
+  ],
+  "id": "item_collected_popup-mapfound",
+  "concealed": false,
+  "location": {
+   "item": 1
+  },
+  "detail": "scenes/item_collected_popup-mapfound.webp"
+ },
+ {
+  "source": "item_collected_popup",
+  "text": "INVENTORY",
+  "image": "scenes/item-pick-ups-7.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ],
+  "id": "item_collected_popup-inventory",
+  "concealed": false,
+  "location": {
+   "item": 1
+  },
+  "detail": "scenes/item_collected_popup-inventory.webp"
+ },
+ {
+  "text": "FOUND",
+  "location": {
+   "anyItem": 960
+  },
+  "concealed": false,
+  "id": "item-pick-ups-8-found",
+  "image": "scenes/item-pick-ups-8.webp",
+  "detail": "scenes/item-pick-ups-8-found.webp",
+  "rect": [
+   39.693,
+   20.1613,
+   20.3947,
+   7.2581
+  ]
+ },
+ {
+  "text": "INVENTORY",
+  "location": {
+   "anyItem": 960
+  },
+  "concealed": false,
+  "id": "item-pick-ups-8-inventory",
+  "image": "scenes/item-pick-ups-8.webp",
+  "detail": "scenes/item-pick-ups-8-inventory.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
+  "text": "TOMEFOUND",
+  "location": {
+   "item": 4
+  },
+  "concealed": false,
+  "id": "item-pick-ups-9-tomefound",
+  "image": "scenes/item-pick-ups-9.webp",
+  "detail": "scenes/item-pick-ups-9-tomefound.webp",
+  "rect": [
+   31.5789,
+   20.1613,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
+  "text": "INVENTORY",
+  "location": {
+   "item": 4
+  },
+  "concealed": false,
+  "id": "item-pick-ups-9-inventory",
+  "image": "scenes/item-pick-ups-9.webp",
+  "detail": "scenes/item-pick-ups-9-inventory.webp",
+  "rect": [
+   37.7193,
+   75.0,
+   36.1842,
+   7.2581
+  ]
+ },
+ {
+  "source": "lab_area_decorations",
+  "text": "FRAMESTUDIES",
+  "image": "scenes/laboratory-10.webp",
+  "rect": [
+   70.5,
+   21.7456,
+   12.5833,
+   3.9941
+  ],
+  "id": "lab_area_decorations-framestudies",
+  "concealed": false,
+  "location": {
+   "room": [
+    17,
+    11
+   ]
+  },
+  "detail": "scenes/lab_area_decorations-framestudies.webp"
+ },
+ {
+  "text": "UNBOUNDSOULRESETS?",
+  "location": {
+   "room": [
+    17,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-10-unboundsoulresets",
+  "image": "scenes/laboratory-10.webp",
+  "detail": "scenes/laboratory-10-unboundsoulresets.webp",
+  "rect": [
+   3.1667,
+   44.9704,
+   17.5,
+   3.4024
+  ]
+ },
+ {
+  "text": "INFUSION\nPREVENTS\nRESET!",
+  "location": {
+   "room": [
+    17,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-10-infusion",
+  "image": "scenes/laboratory-10.webp",
+  "detail": "scenes/laboratory-10-infusion.webp",
+  "rect": [
+   21.25,
+   56.0651,
+   8.0,
+   9.0237
+  ]
+ },
+ {
+  "text": "NONRESETTINGOBJECT\nCONTAINERDOESNOTPREVENTRE…",
+  "location": {
+   "room": [
+    17,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-10-nonresettingobject",
+  "image": "scenes/laboratory-10.webp",
+  "detail": "scenes/laboratory-10-nonresettingobject.webp",
+  "rect": [
+   2.6667,
+   67.0118,
+   25.9167,
+   5.4734
+  ]
+ },
+ {
+  "text": "FRAMELOCKING",
+  "location": {
+   "room": [
+    16,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-11-framelocking",
+  "image": "scenes/laboratory-11.webp",
+  "detail": "scenes/laboratory-11-framelocking.webp",
+  "rect": [
+   18.0833,
+   45.2663,
+   11.8333,
+   3.9941
+  ]
+ },
+ {
+  "text": "USINGTHEGREAT\nMAPALLOWSONE\nTOLOCKFRAMES",
+  "location": {
+   "room": [
+    16,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-11-usingthegreat",
+  "image": "scenes/laboratory-11.webp",
+  "detail": "scenes/laboratory-11-usingthegreat.webp",
+  "rect": [
+   11.0833,
+   70.7101,
+   12.9167,
+   8.5799
+  ]
+ },
+ {
+  "text": "DURINGLOCK\nDISPLAYMAP\nCOORDINATES",
+  "location": {
+   "room": [
+    16,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-11-duringlock",
+  "image": "scenes/laboratory-11.webp",
+  "detail": "scenes/laboratory-11-duringlock.webp",
+  "rect": [
+   26.6667,
+   70.5621,
+   10.9167,
+   9.1716
+  ]
+ },
+ {
+  "text": "LITMOONBOUNDS",
+  "location": {
+   "room": [
+    16,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-11-litmoonbounds",
+  "image": "scenes/laboratory-11.webp",
+  "detail": "scenes/laboratory-11-litmoonbounds.webp",
+  "rect": [
+   54.1667,
+   32.2485,
+   12.75,
+   2.6627
+  ]
+ },
+ {
+  "text": "EXTENDEDBYSOUL",
+  "location": {
+   "room": [
+    16,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-11-extendedbysoul",
+  "image": "scenes/laboratory-11.webp",
+  "detail": "scenes/laboratory-11-extendedbysoul.webp",
+  "rect": [
+   53.75,
+   48.3728,
+   13.5833,
+   3.1065
+  ]
+ },
+ {
+  "text": "MAYENTERBUTNOTEXIT",
+  "location": {
+   "room": [
+    16,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-11-mayenterbutnotexit",
+  "image": "scenes/laboratory-11.webp",
+  "detail": "scenes/laboratory-11-mayenterbutnotexit.webp",
+  "rect": [
+   53.0833,
+   63.6095,
+   14.6667,
+   2.8107
+  ]
+ },
+ {
+  "text": "SOULBOUND",
+  "location": {
+   "room": [
+    16,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-11-soulbound",
+  "image": "scenes/laboratory-11.webp",
+  "detail": "scenes/laboratory-11-soulbound.webp",
+  "rect": [
+   74.25,
+   54.142,
+   9.5,
+   3.4024
+  ]
+ },
+ {
+  "text": "TRAVEL",
+  "location": {
+   "room": [
+    15,
+    11
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-12-travel",
+  "image": "scenes/laboratory-12.webp",
+  "detail": "scenes/laboratory-12-travel.webp",
+  "rect": [
+   36.3333,
+   67.0118,
+   6.3333,
+   3.1065
+  ]
+ },
+ {
+  "text": "STORAGE",
+  "location": {
+   "room": [
+    16,
+    9
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-13-storage",
+  "image": "scenes/laboratory-13.webp",
+  "detail": "scenes/laboratory-13-storage.webp",
+  "rect": [
+   15.9167,
+   63.3136,
+   7.3333,
+   3.4024
+  ]
+ },
+ {
+  "text": "BEWARE",
+  "location": {
+   "room": [
+    18,
+    9
+   ]
+  },
+  "concealed": true,
+  "id": "laboratory-14-beware",
+  "image": "scenes/laboratory-14.webp",
+  "detail": "scenes/laboratory-14-beware.webp",
+  "rect": [
+   75.0833,
+   54.7337,
+   5.0,
+   2.8107
+  ]
+ },
+ {
+  "text": "CRIMSON",
+  "location": {
+   "room": [
+    18,
+    9
+   ]
+  },
+  "concealed": true,
+  "id": "laboratory-14-crimson",
+  "image": "scenes/laboratory-14.webp",
+  "detail": "scenes/laboratory-14-crimson.webp",
+  "rect": [
+   71.75,
+   62.1302,
+   7.25,
+   3.2544
+  ]
+ },
+ {
+  "text": "LIT",
+  "location": {
+   "room": [
+    18,
+    9
+   ]
+  },
+  "concealed": true,
+  "id": "laboratory-15-lit",
+  "image": "scenes/laboratory-15.webp",
+  "detail": "scenes/laboratory-15-lit.webp",
+  "rect": [
+   57.0,
+   62.574,
+   3.5,
+   2.9586
+  ]
+ },
+ {
+  "text": "INFUSED",
+  "location": {
+   "room": [
+    18,
+    9
+   ]
+  },
+  "concealed": true,
+  "id": "laboratory-15-infused",
+  "image": "scenes/laboratory-15.webp",
+  "detail": "scenes/laboratory-15-infused.webp",
+  "rect": [
+   62.8333,
+   62.1302,
+   7.0,
+   3.2544
+  ]
+ },
+ {
+  "text": "RESTING",
+  "location": {
+   "room": [
+    18,
+    9
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-16-resting",
+  "image": "scenes/laboratory-16.webp",
+  "detail": "scenes/laboratory-16-resting.webp",
+  "rect": [
+   47.1667,
+   62.574,
+   7.1667,
+   3.2544
+  ]
+ },
+ {
+  "text": "BOUNDBYFRAME\nOFLINKEDSOUL",
+  "location": {
+   "room": [
+    18,
+    9
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-16-boundbyframe",
+  "image": "scenes/laboratory-16.webp",
+  "detail": "scenes/laboratory-16-boundbyframe.webp",
+  "rect": [
+   44.3333,
+   68.0473,
+   12.1667,
+   6.3609
+  ]
+ },
+ {
+  "text": "MAYLINGERINPASTFRAME\nCANCROSSINTOACTIVEFRAME",
+  "location": {
+   "room": [
+    18,
+    9
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-16-maylingerinpastframe",
+  "image": "scenes/laboratory-16.webp",
+  "detail": "scenes/laboratory-16-maylingerinpastframe.webp",
+  "rect": [
+   56.9167,
+   66.2722,
+   22.1667,
+   6.3609
+  ]
+ },
+ {
+  "text": "LAB\nMAP",
+  "location": {
+   "room": [
+    16,
+    12
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-17-lab",
+  "image": "scenes/laboratory-17.webp",
+  "detail": "scenes/laboratory-17-lab.webp",
+  "rect": [
+   53.6667,
+   31.5089,
+   4.3333,
+   5.6213
+  ]
+ },
+ {
+  "text": "WORLD\nMAP",
+  "location": {
+   "room": [
+    16,
+    12
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-17-world",
+  "image": "scenes/laboratory-17.webp",
+  "detail": "scenes/laboratory-17-world.webp",
+  "rect": [
+   60.6667,
+   30.9172,
+   5.5833,
+   6.3609
+  ]
+ },
+ {
+  "text": "FRAMESTUDIES",
+  "location": {
+   "room": [
+    16,
+    12
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-17-framestudies",
+  "image": "scenes/laboratory-17.webp",
+  "detail": "scenes/laboratory-17-framestudies.webp",
+  "rect": [
+   47.9167,
+   43.6391,
+   11.9167,
+   3.4024
+  ]
+ },
+ {
+  "text": "MATERIALS",
+  "location": {
+   "room": [
+    16,
+    12
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-17-materials",
+  "image": "scenes/laboratory-17.webp",
+  "detail": "scenes/laboratory-17-materials.webp",
+  "rect": [
+   51.8333,
+   52.3669,
+   9.0833,
+   3.5503
+  ]
+ },
+ {
+  "text": "STORAGE",
+  "location": {
+   "room": [
+    16,
+    12
+   ]
+  },
+  "concealed": false,
+  "id": "laboratory-17-storage",
+  "image": "scenes/laboratory-17.webp",
+  "detail": "scenes/laboratory-17-storage.webp",
+  "rect": [
+   45.0,
+   59.6154,
+   7.4167,
+   3.4024
+  ]
+ },
+ {
+  "source": "lab_area_decorations",
+  "text": "MATERIALS",
+  "image": "scenes/laboratory-18.webp",
+  "rect": [
+   15.3333,
+   39.3491,
+   9.3333,
+   4.2899
+  ],
+  "id": "lab_area_decorations-materials",
+  "concealed": false,
+  "location": {
+   "room": [
+    17,
+    10
+   ]
+  },
+  "detail": "scenes/lab_area_decorations-materials.webp"
+ },
+ {
+  "source": "lab_area_decorations",
+  "text": "AKEYWITHINTHEPAGES",
+  "image": "scenes/laboratory-19.webp",
+  "rect": [
+   41.0833,
+   43.4911,
+   17.75,
+   3.6982
+  ],
+  "id": "lab_area_decorations-akeywithinthepages",
+  "concealed": false,
+  "location": {
+   "room": [
+    15,
+    10
+   ]
+  },
+  "detail": "scenes/lab_area_decorations-akeywithinthepages.webp"
+ },
+ {
+  "text": "THRONE",
+  "location": {
+   "room": [
+    3,
+    14
+   ]
+  },
+  "concealed": false,
+  "id": "mountains-20-throne",
+  "image": "scenes/mountains-20.webp",
+  "detail": "scenes/mountains-20-throne.webp",
+  "rect": [
+   62.9167,
+   56.5089,
+   10.4167,
+   6.5089
+  ]
+ },
+ {
+  "source": "cliffs_area_decorations",
+  "text": "CAUTION",
+  "image": "scenes/mountains-21.webp",
+  "rect": [
+   72.8333,
+   20.2663,
+   7.9167,
+   3.5503
+  ],
+  "id": "cliffs_area_decorations-caution",
+  "concealed": false,
+  "location": {
+   "room": [
+    5,
+    18
+   ]
+  },
+  "detail": "scenes/cliffs_area_decorations-caution.webp"
+ },
+ {
+  "source": "cliffs_area_decorations",
+  "text": "SLIPPING\nHAZARD",
+  "image": "scenes/mountains-21.webp",
+  "rect": [
+   72.8333,
+   24.4083,
+   8.0,
+   6.213
+  ],
+  "id": "cliffs_area_decorations-slipping",
+  "concealed": false,
+  "location": {
+   "room": [
+    5,
+    18
+   ]
+  },
+  "detail": "scenes/cliffs_area_decorations-slipping.webp"
+ },
+ {
+  "source": "cliffs_area_decorations",
+  "text": "MINDTHE\nSLOPES",
+  "image": "scenes/mountains-21.webp",
+  "rect": [
+   72.8333,
+   31.9527,
+   7.9167,
+   6.3609
+  ],
+  "id": "cliffs_area_decorations-mindthe",
+  "concealed": false,
+  "location": {
+   "room": [
+    5,
+    18
+   ]
+  },
+  "detail": "scenes/cliffs_area_decorations-mindthe.webp"
+ },
+ {
+  "source": "shrine_area",
+  "text": "NUMBERSHIDDENONFRAILWALLS\nUNLOCKTHEDOORSALONGTHESEHALLS\nTHOSEWHOSEEKTHETRUTHBEYOND\nMUSTPASSTHETRIALOFTHEWAND",
+  "image": "scenes/puzzletemplate-22.webp",
+  "rect": [
+   65.8333,
+   60.503,
+   29.0,
+   17.1598
+  ],
+  "id": "shrine_area-numbershiddenonfrailwalls",
+  "concealed": true,
+  "location": {
+   "room": [
+    17,
+    8
+   ]
+  },
+  "detail": "scenes/shrine_area-numbershiddenonfrailwalls.webp"
+ },
+ {
+  "text": "HYPNOSISTECHNIQUES",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": false,
+  "id": "tentbottom-23-hypnosistechniques",
+  "image": "scenes/tentbottom-23.webp",
+  "detail": "scenes/tentbottom-23-hypnosistechniques.webp",
+  "rect": [
+   13.5,
+   46.0059,
+   17.5,
+   3.8462
+  ]
+ },
+ {
+  "text": "DAZE\nDISORIENTATION\nDISEQUILIBRIUM",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": false,
+  "id": "tentbottom-23-daze",
+  "image": "scenes/tentbottom-23.webp",
+  "detail": "scenes/tentbottom-23-daze.webp",
+  "rect": [
+   9.75,
+   61.8343,
+   13.5,
+   8.8757
+  ]
+ },
+ {
+  "text": "INDUCE\nSLEEP",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": false,
+  "id": "tentbottom-23-induce",
+  "image": "scenes/tentbottom-23.webp",
+  "detail": "scenes/tentbottom-23-induce.webp",
+  "rect": [
+   25.0,
+   62.574,
+   7.4167,
+   6.213
+  ]
+ },
+ {
+  "text": "RELICSARE\nNOTENOUGH",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": false,
+  "id": "tentbottom-23-relicsare",
+  "image": "scenes/tentbottom-23.webp",
+  "detail": "scenes/tentbottom-23-relicsare.webp",
+  "rect": [
+   64.5833,
+   54.142,
+   9.3333,
+   6.8047
+  ]
+ },
+ {
+  "text": "RELICS",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": false,
+  "id": "tentbottom-23-relics",
+  "image": "scenes/tentbottom-23.webp",
+  "detail": "scenes/tentbottom-23-relics.webp",
+  "rect": [
+   79.25,
+   60.0592,
+   6.8333,
+   5.0296
+  ]
+ },
+ {
+  "text": "FAST",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": true,
+  "id": "tentbottom-23-fast",
+  "image": "scenes/tentbottom-23-lit.webp",
+  "rect": [
+   19.1471,
+   51.9107,
+   4.0641,
+   2.625
+  ],
+  "detail": "scenes/tentbottom-23-fast.webp"
+ },
+ {
+  "text": "SLOW",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": true,
+  "id": "tentbottom-23-slow",
+  "image": "scenes/tentbottom-23-lit.webp",
+  "rect": [
+   24.6235,
+   49.6071,
+   4.0929,
+   2.8393
+  ],
+  "detail": "scenes/tentbottom-23-slow.webp"
+ },
+ {
+  "text": "NOLIGHT",
+  "location": {
+   "room": [
+    10,
+    -1
+   ]
+  },
+  "concealed": true,
+  "id": "tentbottom-23-nolight",
+  "image": "scenes/tentbottom-23-lit.webp",
+  "rect": [
+   25.2576,
+   68.7857,
+   6.8024,
+   2.7321
+  ],
+  "detail": "scenes/tentbottom-23-nolight.webp"
+ },
+ {
+  "source": "mesh_book",
+  "text": "IREMEMBERTHESEA\nANDTHESOUNDOFTHEWAVES\nASTHEYCRASHEDONTHESHORE\nSOCAREFREEANDBRAVE\n\nIREMEMBERTHEEARTH\nUNDERNEATHMYFEET\nWITHEACHUNFOLDINGPATH\nICOULDFEELMYHEARTBEAT\n\nIREMEMBERTHESKY\nLITBYFARAWAYSTARS\nINMYDREAMSIWOULDWONDER\nIFTHATISWHEREYOUARE\n\nNOWUNDERTHEMOONLIGHTIFEELFREE\nANDYET\n\nIWISHTOREMEMBERMORE\nBUTALLIDOISFORGET",
+  "id": "mesh_book-irememberthesea",
+  "concealed": true,
+  "location": {
+   "item": 4,
+   "quillCount": 5
+  },
+  "reserved": "Found inside an item."
+ },
+ {
+  "source": "outside_level",
+  "text": "UNDERTHEPALEMOONWELIVEANDLOVEASONE",
+  "id": "outside_level-underthepalemoonweliveandloveasone",
+  "concealed": true,
+  "location": {
+   "room": [
+    14,
+    18
+   ]
+  },
+  "reserved": "Found in a hard-to-reach room."
+ }
+];
+const order='MWBQTONGXCDARFJEKHZLUVSPYI';
+const colors=['#ffdc91','#a6c6ff','#d3abfd'];
+const storageKey='moon-notebook.demo.guess.';
+const guesses={},inputs={},slots={};
+function update(){
+ const solved=Array.from(alphabet).every(key=>guesses[key]===key);
+ pageTitle.classList.toggle('decoded',solved);
+
+ for(const key of alphabet){
+  const value=guesses[key]||'';
+
+  for(const slot of slots[key]||[])slot.textContent=value;
+ }
+}
+for(const key of order){
+ if(solvedPreview) guesses[key]=key;
+ else try{guesses[key]=localStorage.getItem(storageKey+key)||''}catch{}
+ const label=document.createElement('label'),input=document.createElement('input');
+ label.innerHTML='<span class="glyph">'+key+'</span>';
+ input.value=guesses[key];input.setAttribute('aria-label','猜测'+symbolName(key));
+ input.autocomplete='off';input.spellcheck=false;
+ input.onfocus=()=>input.select();
+ input.oninput=()=>{
+  const value=input.value.toUpperCase().replace(/[^A-Z]/g,'').slice(-1);
+  input.value=guesses[key]=value;update();
+  if(!solvedPreview) try{localStorage.setItem(storageKey+key,value)}catch{input.title='当前浏览器无法保存此次猜测'}
+ };
+ label.append(input);keys.append(label);inputs[key]=input;
+}
+const preview=document.querySelector('#preview');
+const largeImage=document.querySelector('#largeImage');
+preview.querySelector('.dismiss').onclick=()=>preview.close();
+preview.onclick=event=>{if(event.target===preview)preview.close()};
+preview.onclose=()=>largeImage.replaceChildren();
+const eye='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>';
+const foldIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h16M4 22h16"/><path class="compress-arrows" d="M12 4v6m-3-3 3 3 3-3M12 20v-6m-3 3 3-3 3 3"/><path class="expand-arrows" d="M12 10V5m-3 3 3-3 3 3M12 14v5m-3-3 3 3 3-3"/></svg>';
+bulkEye.innerHTML=eye;bulkFold.innerHTML=foldIcon;
+const profileKey='moon-notebook.save-filter.v2';
+const legacyProfileKey='moon-notebook.save-filter.v1';
+const cards=[];
+let profile=null;
+try{
+ const current=localStorage.getItem(profileKey);
+ const cached=JSON.parse(current ?? localStorage.getItem(legacyProfileKey));
+ if(cached && current===null)cached.needsReload=true;
+ if(cached && Array.isArray(cached.allowed) && Number.isInteger(cached.slot))profile=cached;
+}catch{}
+function parseProgress(text){
+ const sections=new Map();let section;
+ for(const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)){
+  const line=raw.trim();
+  if(/^\[\w+\]$/.test(line)){section=new Map();sections.set(line.slice(1,-1),section);continue}
+  const eq=line.indexOf('=');
+  if(section && eq>0)section.set(line.slice(0,eq).trim(),line.slice(eq+1).trim());
+ }
+ const meta=sections.get('meta'),progress=sections.get('progress');
+ const slot=Number(meta?.get('slot_number'));
+ if(!meta?.has('version') || !sections.has('state') || !progress || !Number.isInteger(slot) || slot<1)throw Error();
+ const visited=new Set();
+ for(const name of ['map','darkmap']){
+  if(!progress.has(name))continue;
+  let raw=progress.get(name);
+  if(raw.startsWith('Array[int](') && raw.endsWith(')'))raw=raw.slice(11,-1).trim();
+  if(!/^\[\s*(?:-?\d+(?:\s*,\s*-?\d+)*)?\s*\]$/.test(raw))throw Error();
+  const values=raw.slice(1,-1).trim();if(!values)continue;
+  const seq=values.split(',').map(Number);
+  let i=0;
+  while(i<seq.length){
+   let x=seq[i++],y=seq[i++],gap;
+   do{
+    const count=seq[i++];gap=seq[i++];
+    if(![x,y,count,gap].every(Number.isSafeInteger)||count<1||count>4096||gap<0)throw Error();
+    // Only the rooms used by the notebook can affect the filter.
+    for(const {location:{room}} of inscriptions){
+     if(room && room[1]===y && room[0]>=x && room[0]<x+count)visited.add(room.join(','));
+    }
+    x+=count+gap;
+   }while(gap);
+  }
+ }
+ function readMask(key){
+  const raw=progress.get(key)??'0';
+  if(!/^\d+$/.test(raw)||Number(raw)>0xffffffff)throw Error();
+  return Number(raw);
+ }
+ const items=readMask('items'), quills=readMask('golden_quills');
+ const quillCount=quills.toString(2).replace(/0/g,'').length;
+ const allowed=inscriptions.filter(({location:l})=>!l.unknown &&
+  (!l.room||visited.has(l.room.join(','))) && (!l.item||(items&l.item)===l.item) &&
+  (!l.anyItem||(items&l.anyItem)!==0) &&
+  (!l.quillCount||quillCount>=l.quillCount)).map(r=>r.id);
+ return {slot,allowed};
+}
+const orderKey='moon-notebook.record-order.v1';
+function restoreOrder(){
+ let ids;
+ try{ids=JSON.parse(localStorage.getItem(orderKey))}catch{}
+ if(!Array.isArray(ids))return;
+ // Older saved orders predate the screenshot groups and their two reserved slots.
+ if(!ids.includes('beachhouse-0-fix'))ids=ids.filter(id=>!inscriptions.some(r=>r.reserved&&r.id===id));
+ const rank=new Map(ids.map((id,index)=>[id,index]));
+ cards.sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity));
+}
+function reorder(row,target,after){
+ const from=cards.findIndex(card=>card.row===row);
+ const to=cards.findIndex(card=>card.row===target);
+ if(row===target || from<0 || to<0 || row.classList.contains('gated')!==target.classList.contains('gated'))return;
+ const [card]=cards.splice(from,1);
+ cards.splice(cards.findIndex(other=>other.row===target)+Number(after),0,card);
+ refreshFilter();
+ try{localStorage.setItem(orderKey,JSON.stringify(cards.map(card=>card.id)))}catch{}
+ row.querySelector('.grip').focus({preventScroll:true});
+}
+let drag=null;
+function clearMark(){
+ if(drag.target)drag.target.classList.remove('drop-before','drop-after');
+ drag.target=null;
+}
+function markDrop(){
+ clearMark();
+ const bounds=records.getBoundingClientRect();
+ if(drag.x<bounds.left || drag.x>bounds.right)return;
+ const gated=drag.row.classList.contains('gated');
+ const rows=[...records.children].filter(row=>row.classList.contains('gated')===gated);
+ const hit=document.elementFromPoint(drag.x,drag.y)?.closest('article');
+ if(hit && hit.classList.contains('gated')!==gated)return;
+ const before=rows.find(row=>{const r=row.getBoundingClientRect();return drag.y<r.top+r.height/2});
+ const target=before||rows.at(-1);
+ if(!target||target===drag.row)return;
+ drag.target=target;drag.after=!before;
+ target.classList.add(before?'drop-before':'drop-after');
+}
+function dragFrame(){
+ if(!drag)return;
+ if(drag.active){
+  const edge=56;
+  const speed=drag.y<edge?-Math.min(edge,edge-drag.y):Math.max(0,Math.min(edge,drag.y-innerHeight+edge));
+  if(speed)window.scrollBy(0,speed/3);
+  markDrop();
+ }
+ drag.frame=requestAnimationFrame(dragFrame);
+}
+function finishDrag(commit){
+ if(!drag)return;
+ const {row,target,after,frame,handle,pointer}=drag;
+ clearMark();row.classList.remove('drag-source');cancelAnimationFrame(frame);drag=null;
+ if(handle.hasPointerCapture(pointer))handle.releasePointerCapture(pointer);
+ if(commit && target)reorder(row,target,after);
+}
+function createHandle(row){
+ const handle=document.createElement('button');
+ handle.className='grip';handle.title='拖动排序，或用上下方向键移动';handle.setAttribute('aria-label',handle.title);
+ handle.innerHTML='<svg viewBox="0 0 16 20" aria-hidden="true" fill="currentColor">'+[4,10,16].map(y=>[5,11].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="1.6"/>').join('')).join('')+'</svg>';
+ row.onpointerdown=e=>{
+  if(drag||!e.isPrimary||e.button!==0)return;
+  const onGrip=handle.contains(e.target);
+  if(!onGrip && (e.pointerType==='touch'||e.target.closest('button,input,a,.record-actions')))return;
+  if(!onGrip)e.preventDefault();
+  const capture=onGrip?handle:row;
+  capture.setPointerCapture(e.pointerId);
+  drag={row,handle:capture,pointer:e.pointerId,start:e.clientY,x:e.clientX,y:e.clientY,active:false,target:null};
+  dragFrame();
+ };
+ row.onpointermove=e=>{
+  if(!drag||drag.pointer!==e.pointerId)return;
+  drag.x=e.clientX;drag.y=e.clientY;
+  if(Math.abs(drag.y-drag.start)>4){drag.active=true;row.classList.add('drag-source')}
+ };
+ row.onpointerup=e=>{
+  if(drag?.pointer!==e.pointerId)return;
+  drag.x=e.clientX;drag.y=e.clientY;if(drag.active)markDrop();finishDrag(true);
+ };
+ row.onlostpointercapture=row.onpointercancel=e=>{
+  if(drag?.row===row && drag.pointer===e.pointerId)finishDrag(false);
+ };
+ handle.onkeydown=e=>{
+  if(e.key==='Escape'){finishDrag(false);return}
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();const down=e.key==='ArrowDown';
+  const target=down?row.nextElementSibling:row.previousElementSibling;
+  if(target){reorder(row,target,down);handle.scrollIntoView({block:'nearest'})}
+ };
+ return handle;
+}
+function refreshFilter(){
+ const visited=[],unvisited=[];
+ for(const card of cards){
+  const blocked=Boolean(profile && !profile.allowed.includes(card.id));
+  card.apply(blocked);
+  (blocked?unvisited:visited).push(card.row);
+ }
+ records.append(...visited,...unvisited);
+ syncBulk();
+ clearSave.hidden=!profile;
+ saveStatus.textContent=profile?.needsReload?'请重新读取存档以应用最新进度筛选':
+  profile?'存档 '+profile.slot+' · '+visited.length+' / '+cards.length+' 条符合进度':'';
+}
+let revision=0;
+loadSave.onclick=()=>saveFile.click();
+saveFile.onchange=async()=>{
+ const file=saveFile.files[0];saveFile.value='';if(!file)return;
+ const version=++revision;
+ try{
+  const next=parseProgress(await file.text());if(version!==revision)return;
+  profile=next;try{localStorage.setItem(profileKey,JSON.stringify(next));localStorage.removeItem(legacyProfileKey)}catch{}
+  refreshFilter();
+ }catch{if(version===revision)saveStatus.textContent='读取失败，请选择 SavedGames 中的 save_数字.cfg'}
+};
+clearSave.onclick=()=>{revision++;profile=null;try{localStorage.removeItem(profileKey);localStorage.removeItem(legacyProfileKey)}catch{}refreshFilter()};
+for(const [index,record] of inscriptions.entries()){
+ const row=document.createElement('article');
+ if(record.image){
+  const figure=document.createElement('figure');
+  figure.className='scene-pair';
+  for(const detail of (record.detail?[false,true]:[false])){
+   const photo=document.createElement('img');
+   photo.src=detail?record.detail:record.image;photo.loading='lazy';photo.alt='';
+   const opener=document.createElement('button');
+   opener.className='zoom';opener.setAttribute('aria-label',detail?'放大文字局部':'放大场景图片');
+   opener.append(photo);
+   if(!detail){
+    const frame=document.createElement('span');frame.className='frame';
+    const [x,y,w,h]=record.rect;
+    Object.assign(frame.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',outlineColor:colors[index%colors.length]});
+    opener.append(frame);
+   }
+   opener.onclick=()=>{
+    const stage=document.createElement('figure');
+    stage.style.width='min(90vw, '+(80*photo.naturalWidth/photo.naturalHeight)+'dvh)';
+    stage.append(...Array.from(opener.children,n=>n.cloneNode()));
+    largeImage.replaceChildren(stage);preview.showModal();
+   };
+   figure.append(opener);
+  }
+  row.append(figure);
+ }else{row.classList.add('text-only')}
+ const inscription=document.createElement('div');inscription.className='inscription';
+ for(const line of record.text.split('\n')){
+  const lineEl=document.createElement('div');lineEl.className='source-line';
+  for(const key of line){
+   if(!alphabet.includes(key)){lineEl.append(document.createTextNode(key));continue}
+   const tile=document.createElement('button');tile.className='tile';
+   tile.innerHTML='<span class="glyph">'+key+'</span><span class="guess"></span>';
+   tile.setAttribute('aria-label','填写'+symbolName(key));
+   (slots[key]??=[]).push(tile.lastChild);
+   tile.onclick=()=>{inputs[key].focus({preventScroll:true});inputs[key].scrollIntoView({block:'nearest'})};
+   lineEl.append(tile);
+  }
+  inscription.append(lineEl);
+ }
+ if(record.reserved){const note=document.createElement('small');note.textContent=record.reserved;inscription.prepend(note)}
+ row.append(inscription);
+ const toggle=document.createElement('button');
+ toggle.className='visibility';toggle.innerHTML=eye;
+ const actions=document.createElement('div');actions.className='record-actions';
+ const fold=document.createElement('button');fold.className='fold';
+ fold.innerHTML=foldIcon;
+ const compactKey='moon-notebook.compact.'+record.id;
+ let compactPreference=null;
+ try{const saved=localStorage.getItem(compactKey);if(saved!==null)compactPreference=saved==='1'}catch{}
+ const excerpt=document.createElement('span');
+ excerpt.className=record.reserved?'excerpt hint':'excerpt';
+ if(!record.reserved)excerpt.setAttribute('aria-hidden','true');
+ excerpt.textContent=record.reserved||record.text.split('\n')[0];
+ function renderFold(){
+  row.classList.toggle('compact',compact && !concealed && !gated);
+  fold.disabled=concealed||gated;
+
+  fold.title=compact?'展开完整记录':'折叠成一行';
+  fold.setAttribute('aria-label',fold.title);
+  fold.setAttribute('aria-expanded',String(!compact&&!fold.disabled));
+ }
+ function setCompact(value){
+  compactPreference=value;compact=value;renderFold();
+  try{localStorage.setItem(compactKey,compact?'1':'0')}catch{}
+ };
+ fold.onclick=()=>{setCompact(!compact);syncBulk()};
+ const pref='moon-notebook.visibility.'+record.id;
+ let visibilityPreference=null;
+ try{const saved=localStorage.getItem(pref);if(saved!==null)visibilityPreference=saved==='hidden'}catch{}
+ const requiresPickup=Boolean(record.location.item||record.location.anyItem);
+ let gated=false, concealed=false, compact=false;
+
+ function applyVisibility(blocked=gated){
+  gated=blocked;
+  const acquired=Boolean(profile && !profile.needsReload && requiresPickup && !gated);
+  concealed=visibilityPreference ?? (record.concealed && !acquired);
+  compact=compactPreference ?? (Boolean(record.reserved) && !acquired);
+  row.classList.toggle('gated',gated);toggle.disabled=gated;
+  row.classList.toggle('concealed',gated||concealed);
+  renderFold();
+  const label=gated?'当前存档未确认发现':concealed?'显示这条记录':'隐藏这条记录';
+  toggle.title=label;toggle.setAttribute('aria-label',label);
+  toggle.setAttribute('aria-expanded',String(!gated&&!concealed));
+ }
+ function setHidden(value){
+  visibilityPreference=value;applyVisibility();
+  try{localStorage.setItem(pref,concealed?'hidden':'visible')}catch{}
+ };
+ toggle.onclick=()=>{setHidden(!concealed);syncBulk()};
+ function batch(action){
+  if(gated)return;
+  if(action==='fold'||action==='expand'){if(!concealed)setCompact(action==='fold')}
+  else setHidden(action==='hide');
+ }
+ actions.append(createHandle(row),toggle,fold);row.append(excerpt,actions);cards.push({id:record.id,row,apply:applyVisibility,batch});
+}
+function syncBulk(){
+ const eligible=cards.filter(({row})=>!row.classList.contains('gated'));
+ const visible=eligible.filter(({row})=>!row.classList.contains('concealed'));
+ const expanded=visible.some(({row})=>!row.classList.contains('compact'));
+ for(const [button,action,label,disabled] of [
+  [bulkEye,visible.length?'hide':'show',visible.length?'全部隐藏':'全部解除隐藏',!eligible.length],
+  [bulkFold,expanded?'fold':'expand',expanded?'全部折叠':'全部展开',!visible.length]
+ ]){
+  button.dataset.action=action;button.title=label;button.setAttribute('aria-label',label);button.disabled=disabled;
+ }
+}
+document.querySelector('.bulk-actions').onclick=event=>{
+ const button=event.target.closest('button[data-action]');
+ if(button){cards.forEach(card=>card.batch(button.dataset.action));syncBulk()}
+};
+restoreOrder();refreshFilter();update();
+</script>
+</body>
+</html>
